@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>새가족 안내 | 만석중앙교회</title>
+<meta name="description" content="만석중앙교회 처음 오시는 분을 위한 안내">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="index.html" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 3v18M6 9h12"/></svg>
+      </span>
+      <span>만석중앙교회<small>대한예수교장로회(백석)</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="about.html">교회소개</a>
+      <a href="worship.html">예배안내</a>
+      <a href="ministry.html">사역</a>
+      <a href="sermon.html">설교</a>
+      <a href="community.html">커뮤니티</a>
+      <a href="news.html">교회소식</a>
+      <a href="location.html">오시는 길</a>
+    </nav>
+    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <p class="crumb"><a href="index.html">홈</a> · 새가족 안내</p>
+    <p class="eyebrow">WELCOME</p>
+    <h1 class="serif">새가족 안내</h1>
+    <p>만석중앙교회는 처음 오신 여러분을 진심으로 환영합니다</p>
+  </div>
+</section>
+<nav class="subnav"><div class="wrap"><a href="#steps">등록 절차</a><a href="#faq">자주 묻는 질문</a><a href="#contact">문의하기</a></div></nav>
+
+<main>
+
+<section class="block" id="steps"><div class="wrap">
+  <h2 class="serif">새가족 등록 절차 <span class="todo">절차 확인</span></h2>
+  <div class="steps">
+    <div class="card"><h3>예배 참석</h3><p>편하신 예배에 참석해 주세요. 안내위원이 자리를 안내해 드립니다.</p></div>
+    <div class="card"><h3>새가족 카드 작성</h3><p>예배 후 안내데스크에서 새가족 카드를 작성합니다.</p></div>
+    <div class="card"><h3>새가족 교육</h3><p>교회와 신앙의 기초를 함께 나누는 시간을 갖습니다.</p></div>
+    <div class="card"><h3>등록 · 소그룹 연결</h3><p>정식 등록 후 소그룹과 부서에 연결해 드립니다.</p></div>
+  </div>
+</div></section>
+<section class="block faq" id="faq" style="background:#fff"><div class="wrap">
+  <h2 class="serif">자주 묻는 질문</h2>
+  <details><summary>처음 가면 어디로 가야 하나요?</summary><p>예배 시작 10분 전쯤 오시면 입구의 안내위원이 본당 자리로 안내해 드립니다.</p></details>
+  <details><summary>주차할 수 있나요?</summary><p>주차 안내는 <a href="location.html" style="color:var(--green);font-weight:700">오시는 길</a> 페이지를 참고해 주세요.</p></details>
+  <details><summary>아이와 함께 가도 되나요?</summary><p>네, 주일학교가 운영되고 있습니다. 예배 시간은 예배안내 페이지에서 확인하실 수 있습니다.</p></details>
+  <details><summary>교회가 처음인데 괜찮을까요?</summary><p>물론입니다. 신앙이 처음이신 분도 편안하게 오실 수 있습니다.</p></details>
+</div></section>
+<section class="block" id="contact"><div class="wrap two-col">
+  <div class="prose"><h2 class="serif">문의하기</h2>
+    <p>궁금하신 점은 교회 사무실로 연락 주시거나, 오른쪽 양식을 남겨 주세요.</p>
+    <p><b style="color:var(--ink)">전화</b> <a href="tel:031-472-0030">031-472-0030</a></p>
+    <p style="font-size:13px"><span class="todo">양식 전송 방식 결정 필요</span> 시안에서는 양식이 실제로 전송되지 않습니다.</p></div>
+  <form class="form" onsubmit="event.preventDefault();alert('시안에서는 전송되지 않습니다.')">
+    <label>이름<input type="text" placeholder="홍길동"></label>
+    <label>연락처<input type="tel" placeholder="010-0000-0000"></label>
+    <label>문의 내용<textarea placeholder="궁금하신 내용을 적어 주세요"></textarea></label>
+    <button class="btn btn-green" type="submit" style="border:0;justify-content:center;cursor:pointer">문의 남기기</button>
+  </form>
+</div></section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div>
+        <div class="brand">만석중앙교회</div>
+        <address>
+          경기도 안양시 만안구 양화로 222 (석수동)<br>
+          Tel. 031-472-0030 · 담임목사 배현준<br>
+          대한예수교장로회(백석)
+        </address>
+      </div>
+      <div class="f-links">
+        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener">다음 카페</a>
+        <a href="https://place.map.kakao.com/8967717" target="_blank" rel="noopener">카카오맵</a>
+        <a href="newcomer.html" class="active" aria-current="page">새가족 안내</a>
+      </div>
+    </div>
+    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
+  </div>
+</footer>
+
+<script src="assets/main.js"></script>
+</body>
+</html>
