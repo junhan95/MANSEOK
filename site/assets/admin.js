@@ -52,7 +52,7 @@
         { k: 'eyebrow', label: '윗줄 작은 글씨', max: 80 },
         { k: 'title', label: '큰 제목', type: 'area', max: 80 },
         { k: 'lead', label: '소개 문장', type: 'area', max: 300 },
-        { k: 'image', label: '배경 사진', type: 'img', folder: 'hero', hint: '가로로 긴 사진 (1920×1080 정도). 비워 두면 기본 교회 사진.' }
+        { k: 'image', label: '배경 사진', type: 'img', folder: 'hero', hint: '가로로 긴 사진 (1920×1080 정도). 비워 두면 계절마다 자동으로 바뀌는 교회 그림(봄·여름·가을·겨울)이 보입니다. 사진을 넣으면 계절과 상관없이 이 사진이 보입니다.' }
       ] },
     { key: 'worship', title: '예배 시간', hint: '메인 화면과 예배안내 페이지의 예배 시간표입니다. "메인 카드"에 체크한 예배만 첫 화면 오른쪽 상자에 나옵니다.', page: 'worship.html',
       lists: [

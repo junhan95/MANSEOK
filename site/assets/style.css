@@ -553,3 +553,8 @@ section[id]{scroll-margin-top:124px}
 .adm-st.after,.adm-st.off{background:#eeeeea;color:var(--muted)}
 .site-banner-x{position:absolute;top:50%;right:12px;transform:translateY(-50%);width:30px;height:30px;border:0;border-radius:50%;background:transparent;color:#1d2a24;font-size:22px;line-height:1;cursor:pointer}
 .site-banner-x:hover{background:rgba(0,0,0,.12)}
+
+/* 계절별 메인 사진 (index.html 머리에서 html[data-season] 지정, 관리자 사진이 있으면 그것이 우선) */
+html[data-season=summer] .hero.has-bg{--hero-img:url(img/hero-summer.jpg)}
+html[data-season=autumn] .hero.has-bg{--hero-img:url(img/hero-autumn.jpg)}
+html[data-season=winter] .hero.has-bg{--hero-img:url(img/hero-winter.jpg)}
