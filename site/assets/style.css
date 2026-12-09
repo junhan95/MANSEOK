@@ -416,3 +416,9 @@ section[id]{scroll-margin-top:124px}
 .hero.has-bg .hero-card{background:rgba(20,46,37,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(255,255,255,.22)}
 .page-hero.has-bg{background:linear-gradient(100deg,rgba(20,46,37,.92) 0%,rgba(20,46,37,.7) 40%,rgba(20,46,37,.25) 100%),var(--bg) center/cover no-repeat,#17342a}
 .bg-worship{--bg:url(img/bg-worship.jpg)} .bg-ministry{--bg:url(img/bg-ministry.jpg)} .bg-word{--bg:url(img/bg-word.jpg)} .bg-sunrise{--bg:url(img/bg-sunrise.jpg)}
+/* 실제 지도 */
+.map.has-map{display:block;overflow:hidden;padding:0;background:#eef1ec}
+.map.has-map iframe{display:block;width:100%;height:100%;min-height:340px;border:0}
+.map-links{position:absolute;right:12px;top:12px;display:flex;gap:6px}
+.map-links a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--green);box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.map-links a:hover{background:var(--green);color:#fff}
