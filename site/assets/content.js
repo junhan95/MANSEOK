@@ -32,7 +32,7 @@
       link: '',
       link_text: '',
       start: '',
-      end: '2026-12-20T23:59'
+      end: '2026-12-20T12:00'
     },
     hero: {
       eyebrow: 'MANSUK JUNGANG CHURCH · SINCE 1982',
