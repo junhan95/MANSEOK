@@ -15,13 +15,21 @@
 create table if not exists public.profiles (
   id          uuid primary key references auth.users(id) on delete cascade,
   name        text not null default '' check (char_length(name) <= 30),
+  title       text not null default '' check (char_length(title) <= 20),
   email       text,
+  provider    text not null default '',
   role        text not null default 'pending'
               check (role in ('admin','staff','member','pending','blocked')),
+  onboarded   boolean not null default false,
   created_at  timestamptz not null default now()
 );
+-- 이전 버전 스키마를 이미 실행한 경우를 위한 칸 추가
+alter table public.profiles add column if not exists title     text not null default '';
+alter table public.profiles add column if not exists provider  text not null default '';
+alter table public.profiles add column if not exists onboarded boolean not null default false;
 comment on column public.profiles.role is
-  'admin=관리자, staff=교역자/사무, member=승인된 성도, pending=가입 승인 대기, blocked=이용 제한';
+  'admin=관리자, staff=교역자/사무, member=가입 완료 성도, pending=소셜 로그인만 하고 회원정보 미입력, blocked=이용 제한';
+comment on column public.profiles.title is '직함 (목사, 장로, 권사, 집사, 성도 …) — 글쓴이 이름 옆에 표시';
 
 -- 기관 (제직회, 권사회, 남전도회, 에스더회, 다니엘 청년부 …)
 create table if not exists public.groups (
@@ -29,17 +37,24 @@ create table if not exists public.groups (
   slug        text not null unique check (slug ~ '^[a-z0-9-]+$'),
   name        text not null,
   description text not null default '',
+  self_join   boolean not null default true,
   sort        int  not null default 0
 );
+alter table public.groups add column if not exists self_join boolean not null default true;
+comment on column public.groups.self_join is
+  'true=회원가입 때 소속으로 고르면 바로 기관 회원, false=교역자·기관 리더 승인 필요 (제직회·학생회·교사 등 전용 게시판)';
 
 -- 기관 소속 회원
 create table if not exists public.group_members (
   group_id    bigint not null references public.groups(id) on delete cascade,
   user_id     uuid   not null references public.profiles(id) on delete cascade,
   role        text   not null default 'member' check (role in ('leader','member')),
+  status      text   not null default 'active' check (status in ('active','requested')),
   created_at  timestamptz not null default now(),
   primary key (group_id, user_id)
 );
+alter table public.group_members add column if not exists status text not null default 'active'
+  check (status in ('active','requested'));
 
 -- 게시판 (게시판을 추가·권한 변경할 때는 이 테이블만 수정)
 create table if not exists public.boards (
@@ -132,13 +147,20 @@ $$;
 
 create or replace function public.in_group(gid bigint) returns boolean
 language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.group_members where group_id = gid and user_id = auth.uid())
+  select exists (select 1 from public.group_members
+                 where group_id = gid and user_id = auth.uid() and status = 'active')
 $$;
 
 create or replace function public.is_group_leader(gid bigint) returns boolean
 language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.group_members
-                 where group_id = gid and user_id = auth.uid() and role = 'leader')
+                 where group_id = gid and user_id = auth.uid() and role = 'leader' and status = 'active')
+$$;
+
+-- 글·댓글에 남길 작성자 표시 이름: "성명 직함" (예: 홍길동 집사)
+create or replace function public.display_name(uid uuid) returns text
+language sql stable security definer set search_path = public as $$
+  select coalesce((select trim(name || ' ' || title) from public.profiles where id = uid), '')
 $$;
 
 create or replace function public.can_read_board(bid bigint) returns boolean
@@ -177,12 +199,18 @@ $$;
 -- 3. 트리거
 -- ---------------------------------------------------------------------
 
--- 회원가입 시 프로필 자동 생성 (등급: 승인 대기)
+-- 소셜 로그인(구글·카카오·네이버)으로 처음 들어오면 프로필 자동 생성
+--   등급은 pending(회원정보 미입력) → 홈페이지에서 소속·직함·성명을 입력하면 complete_signup() 이 member 로 바꿈
 create or replace function public.handle_new_user() returns trigger
 language plpgsql security definer set search_path = public as $$
+declare m jsonb := coalesce(new.raw_user_meta_data, '{}'::jsonb);
 begin
-  insert into public.profiles (id, name, email)
-  values (new.id, left(coalesce(new.raw_user_meta_data->>'name', ''), 30), new.email)
+  insert into public.profiles (id, name, email, provider)
+  values (new.id,
+          left(coalesce(nullif(m->>'full_name',''), nullif(m->>'name',''), nullif(m->>'nickname',''),
+                        nullif(m->>'preferred_username',''), ''), 30),
+          new.email,
+          coalesce(new.raw_app_meta_data->>'provider', ''))
   on conflict (id) do nothing;
   return new;
 end $$;
@@ -194,12 +222,17 @@ create trigger on_auth_user_created after insert on auth.users
 create or replace function public.guard_profile() returns trigger
 language plpgsql security definer set search_path = public as $$
 begin
+  -- complete_signup() 함수 안에서 바꾸는 경우는 허용 (그 함수가 직접 검사함)
+  if coalesce(current_setting('manseok.signup', true), '') = 'on' then
+    return new;
+  end if;
   if auth.uid() is not null and not public.is_admin() then
     if new.role is distinct from old.role then
       raise exception '회원 등급은 관리자만 변경할 수 있습니다.';
     end if;
-    if new.email is distinct from old.email then
-      raise exception '이메일은 변경할 수 없습니다.';
+    if new.email is distinct from old.email or new.provider is distinct from old.provider
+       or new.onboarded is distinct from old.onboarded then
+      raise exception '이 정보는 변경할 수 없습니다.';
     end if;
   end if;
   return new;
@@ -214,7 +247,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is not null then
     new.author_id     := auth.uid();
-    new.author_name   := coalesce((select name from public.profiles where id = auth.uid()), '');
+    new.author_name   := public.display_name(auth.uid());
     new.view_count    := 0;
     new.comment_count := 0;
     new.deleted_at    := null;
@@ -256,7 +289,7 @@ language plpgsql security definer set search_path = public as $$
 begin
   if auth.uid() is not null then
     new.author_id   := auth.uid();
-    new.author_name := coalesce((select name from public.profiles where id = auth.uid()), '');
+    new.author_name := public.display_name(auth.uid());
     new.created_at  := now();
     new.deleted_at  := null;
   end if;
@@ -315,6 +348,44 @@ begin
     raise exception '삭제 권한이 없습니다.';
   end if;
   update public.comments set deleted_at = now() where id = cid;
+end $$;
+
+-- 회원가입 완료 / 내 정보 수정: 성명·직함·소속 기관 저장
+--   처음 호출하면 등급이 pending → member (가입 즉시 글쓰기 가능)
+--   소속: self_join 기관은 바로 회원, 아닌 기관(제직회·학생회·교사)은 '승인 요청' 상태로 등록
+--   선택을 해제한 기관은 일반 회원 소속만 빠짐 (리더는 유지 — 리더 해제는 교역자가)
+create or replace function public.complete_signup(p_name text, p_title text, p_groups bigint[])
+returns void
+language plpgsql security definer set search_path = public as $$
+declare
+  uid uuid := auth.uid();
+  r   text;
+  nm  text := trim(coalesce(p_name, ''));
+  tt  text := trim(coalesce(p_title, ''));
+  gs  bigint[] := coalesce(p_groups, '{}');
+begin
+  if uid is null then raise exception '로그인이 필요합니다.'; end if;
+  select role into r from public.profiles where id = uid;
+  if r is null then raise exception '회원 정보를 찾을 수 없습니다. 다시 로그인해 주세요.'; end if;
+  if r = 'blocked' then raise exception '이용이 제한된 계정입니다.'; end if;
+  if char_length(nm) not between 2 and 30 then raise exception '성명을 2~30자로 입력해 주세요.'; end if;
+  if char_length(tt) not between 1 and 20 then raise exception '직함을 선택해 주세요.'; end if;
+  if array_length(gs, 1) > 20 then raise exception '소속은 20개까지 고를 수 있습니다.'; end if;
+
+  perform set_config('manseok.signup', 'on', true);
+  update public.profiles
+     set name = nm, title = tt, onboarded = true,
+         role = case when role = 'pending' then 'member' else role end
+   where id = uid;
+  perform set_config('manseok.signup', 'off', true);
+
+  delete from public.group_members
+   where user_id = uid and role = 'member' and not (group_id = any (gs));
+  insert into public.group_members (group_id, user_id, role, status)
+  select g.id, uid, 'member', case when g.self_join then 'active' else 'requested' end
+    from public.groups g
+   where g.id = any (gs)
+  on conflict (group_id, user_id) do nothing;
 end $$;
 
 
@@ -414,7 +485,7 @@ grant select on public.groups, public.boards, public.posts, public.comments, pub
   to anon, authenticated;
 grant select on public.profiles, public.group_members to authenticated;
 
-grant update (name, role) on public.profiles to authenticated;
+grant update (name, title, role) on public.profiles to authenticated;
 grant insert, update, delete on public.groups, public.boards, public.group_members to authenticated;
 grant insert (board_id, title, body, meta, is_pinned) on public.posts to authenticated;
 grant update (title, body, meta, is_pinned) on public.posts to authenticated;
@@ -423,9 +494,11 @@ grant update (body) on public.comments to authenticated;
 grant insert (post_id, path, name, size, mime), delete on public.post_files to authenticated;
 
 revoke execute on function public.increment_view(bigint), public.delete_post(bigint),
-                          public.delete_comment(bigint) from public;
+                          public.delete_comment(bigint), public.complete_signup(text, text, bigint[]),
+                          public.display_name(uuid) from public;
 grant execute on function public.increment_view(bigint) to anon, authenticated;
-grant execute on function public.delete_post(bigint), public.delete_comment(bigint) to authenticated;
+grant execute on function public.delete_post(bigint), public.delete_comment(bigint),
+                          public.complete_signup(text, text, bigint[]) to authenticated;
 
 
 -- ---------------------------------------------------------------------
@@ -433,14 +506,16 @@ grant execute on function public.delete_post(bigint), public.delete_comment(bigi
 -- ---------------------------------------------------------------------
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('board-files', 'board-files', false, 20971520,   -- 파일당 20MB
+values ('board-files', 'board-files', false, 52428800,   -- 파일당 50MB (무료 요금제 최대치)
         array['image/jpeg','image/png','image/webp','image/gif','application/pdf',
+              'video/mp4','video/quicktime','video/webm',
               'audio/mpeg','audio/mp4',
               'application/x-hwp','application/haansofthwp','application/vnd.hancom.hwp',
               'application/vnd.hancom.hwpx',
               'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
               'application/vnd.openxmlformats-officedocument.presentationml.presentation'])
-on conflict (id) do nothing;
+on conflict (id) do update
+  set file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 drop policy if exists "board files read" on storage.objects;
 create policy "board files read" on storage.objects for select
@@ -483,6 +558,9 @@ insert into public.groups (slug, name, description, sort) values
   ('teachers', '주일학교·학생회 교사', '교사 모임',                        14)
 on conflict (slug) do nothing;
 
+-- 전용 게시판이 있는 기관은 가입 때 골라도 승인 후 회원이 됨
+update public.groups set self_join = false where slug in ('council', 'youth', 'teachers');
+
 insert into public.boards
   (slug, name, description, category, kind, group_id, read_level, write_level, comment_enabled, sort)
 values
@@ -509,6 +587,8 @@ on conflict (slug) do nothing;
 
 
 -- ---------------------------------------------------------------------
--- 9. 첫 관리자 지정 — 홈페이지에서 회원가입한 뒤, 아래 줄의 이메일을 바꿔 한 번 실행
+-- 9. 첫 관리자 지정 — 홈페이지에서 소셜 로그인 + 회원가입을 마친 뒤, 이름을 바꿔 한 번 실행
+--    (카카오·네이버는 이메일이 없을 수 있어 이름으로 찾습니다. 같은 이름이 여럿이면 id 로 지정)
 -- ---------------------------------------------------------------------
--- update public.profiles set role = 'admin' where email = '관리자이메일@example.com';
+-- select id, name, title, email, provider, created_at from public.profiles order by created_at desc;
+-- update public.profiles set role = 'admin' where name = '관리자성명';

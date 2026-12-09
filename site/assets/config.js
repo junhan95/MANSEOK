@@ -10,6 +10,6 @@
  * 두 값이 비어 있으면 "데모 모드"로 동작합니다. (DB 없이 브라우저에만 저장)
  */
 window.MANSEOK_CONFIG = {
-  supabaseUrl: '',
-  supabaseAnonKey: ''
+  supabaseUrl: 'https://ijkpxrhwmjjvisqtkccu.supabase.co',
+  supabaseAnonKey: 'sb_publishable_xmK0NiNa1l2hZBQK97W6kA_qLGFcwwX'
 };
