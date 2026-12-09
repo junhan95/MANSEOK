@@ -21,7 +21,19 @@
       denomination: '대한예수교장로회(백석)',
       youtube: 'https://www.youtube.com/@만석중앙교회'
     },
-    banner: { on: false, text: '', link: '' },
+    banner: { on: false, text: '', link: '', start: '', end: '' },
+    popup: {
+      on: true,
+      image: 'assets/img/popup-christmas.jpg',
+      tag: '공지사항',
+      title: '성탄의 밤',
+      when: '12월 20일(주일) 오후 3:00',
+      body: '각 기관별 발표, 상품 추첨 등 다양한 행사가 준비되어 있습니다.\n온 성도님과 가족, 이웃을 초대합니다.',
+      link: '',
+      link_text: '',
+      start: '',
+      end: '2026-12-20T23:59'
+    },
     hero: {
       eyebrow: 'MANSUK JUNGANG CHURCH · SINCE 1982',
       title: '*섬김과 나눔*이\n있는 교회',
@@ -100,6 +112,26 @@
     u = String(u || '').trim();
     return (/^https:\/\//i.test(u) || /^assets\/[\w\-\/.]+$/.test(u)) ? u : '';
   }
+  /* 게시 기간: start / end 는 "2026-12-20T15:00" (한국 시간). 비어 있으면 제한 없음 */
+  function kst(v) {
+    v = String(v || '').trim(); if (!v) return null;
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) v += 'T00:00';
+    var t = Date.parse(v.slice(0, 16) + ':00+09:00');
+    return isNaN(t) ? null : t;
+  }
+  function periodOf(o) {
+    var end = o.end || (o.until ? String(o.until).slice(0, 10) + 'T23:59' : '');   // 예전 "마지막 날" 값도 인정
+    return { start: kst(o.start), end: kst(end) };
+  }
+  // 'before' 시작 전 · 'on' 게시 중 · 'after' 기간 끝남
+  function periodState(o, now) {
+    var p = periodOf(o || {}); now = now || Date.now();
+    if (p.start != null && now < p.start) return 'before';
+    if (p.end != null && now > p.end + 59999) return 'after';
+    return 'on';
+  }
+  var POPUP_KEY = 'manseok-popup-hide';
+  function localDate() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function telHref(t) { return 'tel:' + String(t || '').replace(/[^\d+]/g, ''); }
   // 메인 제목: 줄바꿈은 그대로, *별표*로 감싼 부분은 금색 강조
   function heroTitle(t) {
@@ -124,13 +156,47 @@
     },
     banner: function (b) {
       var old = document.getElementById('site-banner'); if (old) old.parentNode.removeChild(old);
-      if (!b.on || !String(b.text || '').trim()) return;
+      if (!b.on || !String(b.text || '').trim() || periodState(b) !== 'on') return;
       var link = safeLink(b.link);
       var el = document.createElement('div');
       el.id = 'site-banner'; el.className = 'site-banner';
       el.innerHTML = '<div class="wrap">' + (link ? '<a href="' + esc(link) + '">' + esc(b.text) + ' <span aria-hidden="true">→</span></a>' : '<span>' + esc(b.text) + '</span>') + '</div>';
       var h = document.querySelector('header');
       if (h && h.parentNode) h.parentNode.insertBefore(el, h.nextSibling);
+    },
+    popup: function (p) {
+      var old = document.getElementById('ms-popup'); if (old) old.parentNode.removeChild(old);
+      if (document.body.getAttribute('data-home') == null) return;          // 홈 화면에서만
+      if (!p.on || !String(p.title || p.body || p.image || '').trim()) return;
+      var today = localDate();
+      if (periodState(p) !== 'on') return;                                  // 게시 기간이 아님
+      var sig = [p.title, p.when, p.image].join('|');
+      try { if (localStorage.getItem(POPUP_KEY) === today + '|' + sig) return; } catch (e) { /* 무시 */ }
+      var img = safeImg(p.image), link = safeLink(p.link);
+      var el = document.createElement('div');
+      el.id = 'ms-popup'; el.className = 'ms-popup';
+      el.innerHTML = '<div class="ms-pop" role="dialog" aria-modal="true" aria-labelledby="ms-pop-t">' +
+        '<button type="button" class="ms-pop-x" aria-label="닫기">×</button>' +
+        (img ? '<img src="' + esc(img) + '" alt="">' : '') +
+        '<div class="ms-pop-body">' +
+          (p.tag ? '<span class="tag">' + esc(p.tag) + '</span>' : '') +
+          '<h2 class="serif" id="ms-pop-t">' + esc(p.title) + '</h2>' +
+          (p.when ? '<p class="ms-pop-when">' + esc(p.when) + '</p>' : '') +
+          (p.body ? '<p class="ms-pop-text">' + esc(p.body).replace(/\n/g, '<br>') + '</p>' : '') +
+          (link ? '<a class="btn btn-gold btn-sm" href="' + esc(link) + '">' + esc(p.link_text || '자세히 보기') + ' →</a>' : '') +
+        '</div>' +
+        '<div class="ms-pop-foot"><label><input type="checkbox" class="ms-pop-today"> 오늘 하루 보지 않기</label>' +
+        '<button type="button" class="ms-pop-close">닫기</button></div></div>';
+      function close() {
+        if (el.querySelector('.ms-pop-today').checked) { try { localStorage.setItem(POPUP_KEY, today + '|' + sig); } catch (e) { /* 무시 */ } }
+        if (el.parentNode) el.parentNode.removeChild(el);
+        document.removeEventListener('keydown', onKey);
+      }
+      function onKey(e) { if (e.key === 'Escape') close(); }
+      el.addEventListener('click', function (e) { if (e.target === el || e.target.closest('.ms-pop-x, .ms-pop-close')) close(); });
+      document.addEventListener('keydown', onKey);
+      document.body.appendChild(el);
+      var cb = el.querySelector('.ms-pop-close'); if (cb) cb.focus();
     },
     hero: function (h) {
       if (h.eyebrow != null) text('[data-c="hero.eyebrow"]', h.eyebrow);
@@ -193,7 +259,7 @@
 
   function apply(settings) {
     Object.keys(settings || {}).forEach(function (k) {
-      if (!RENDER[k] || !settings[k] || typeof settings[k] !== 'object') return;
+      if (k === 'popup' || !RENDER[k] || !settings[k] || typeof settings[k] !== 'object') return;
       try {
         RENDER[k](settings[k]);
         // 관리자가 고친 항목은 "확인 필요" 표시를 지움
@@ -256,7 +322,13 @@
   function start() {
     var cached = readCache();
     if (cached) apply(cached);
-    if (hasDb()) load().then(apply).catch(function () { /* 연결 실패 시 페이지 기본 글 유지 */ });
+    // 팝업은 최신 내용을 받은 뒤 한 번만 띄움 (저장된 적 없으면 기본 팝업)
+    function popup(s) {
+      var p = s && s.popup && typeof s.popup === 'object' ? s.popup : DEFAULTS.popup;
+      try { RENDER.popup(p); } catch (e) { if (global.console) console.warn('팝업 표시 오류:', e); }
+    }
+    if (hasDb()) load().then(function (s) { apply(s); popup(s); }).catch(function () { popup(cached); });
+    else popup(cached);
     sermons();
   }
 
@@ -269,7 +341,9 @@
     writeCache: writeCache,
     esc: esc,
     safeLink: safeLink,
-    safeImg: safeImg
+    safeImg: safeImg,
+    periodState: periodState,
+    kst: kst
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);

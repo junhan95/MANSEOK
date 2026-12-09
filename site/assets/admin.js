@@ -26,12 +26,27 @@
    *   f: 한 칸짜리 입력, list: 여러 줄 목록
    * ==================================================================== */
   var SECTIONS = [
-    { key: 'banner', title: '공지 띠 배너', hint: '모든 페이지 맨 위(메뉴 아래)에 한 줄로 보이는 알림입니다. 행사·일정 변경 안내에 쓰세요.', page: 'index.html',
+    { key: 'banner', title: '공지 띠 배너', hint: '모든 페이지 맨 위(메뉴 아래)에 한 줄로 보이는 알림입니다. 행사·일정 변경 안내에 쓰세요. 게시 기간(시작·종료 일시)을 정해 두면 그 사이에만 보입니다.', page: 'index.html',
       fields: [
         { k: 'on', label: '배너 보이기', type: 'check' },
         { k: 'text', label: '알림 문구', ph: '예) 12월 25일 성탄 감사 예배는 오전 11시 한 번 드립니다', max: 120 },
-        { k: 'link', label: '누르면 갈 주소', ph: '선택 · 예) board.html#notice 또는 https://…', max: 300 }
-      ] },
+        { k: 'link', label: '누르면 갈 주소', ph: '선택 · 예) board.html#notice 또는 https://…', max: 300 },
+        { k: 'start', label: '게시 시작', type: 'datetime', hint: '비워 두면 저장하는 즉시 보입니다.' },
+        { k: 'end', label: '게시 종료', type: 'datetime', hint: '비워 두면 끌 때까지 계속 보입니다. 종료 시각이 지나면 자동으로 사라집니다.' }
+      ], period: true },
+    { key: 'popup', title: '공지 팝업', hint: '홈 첫 화면에 뜨는 알림 창입니다. 방문자는 "오늘 하루 보지 않기"로 닫을 수 있고, 게시 기간(시작·종료 일시)을 정해 두면 그 사이에만 뜹니다.', page: 'index.html',
+      fields: [
+        { k: 'on', label: '팝업 띄우기', type: 'check' },
+        { k: 'image', label: '사진', type: 'img', folder: 'popup', hint: '가로 4:3 비율 사진이 가장 잘 맞습니다. 비워 두면 글만 보입니다.' },
+        { k: 'tag', label: '작은 머리글', ph: '예) 공지사항 · 행사 안내', max: 30 },
+        { k: 'title', label: '제목', ph: '예) 성탄의 밤', max: 60 },
+        { k: 'when', label: '일시 · 장소', ph: '예) 12월 20일(주일) 오후 3:00 · 본당', max: 80 },
+        { k: 'body', label: '안내 문구', type: 'area', max: 500 },
+        { k: 'link', label: '버튼 주소', ph: '선택 · 예) board.html#notice 또는 https://…', max: 300 },
+        { k: 'link_text', label: '버튼 글자', ph: '선택 · 비워 두면 "자세히 보기"', max: 20 },
+        { k: 'start', label: '게시 시작', type: 'datetime', hint: '비워 두면 저장하는 즉시 뜹니다.' },
+        { k: 'end', label: '게시 종료', type: 'datetime', hint: '비워 두면 끌 때까지 계속 뜹니다. 종료 시각이 지나면 자동으로 사라집니다.' }
+      ], period: true },
     { key: 'hero', title: '메인 화면', hint: '첫 화면 큰 글씨와 배경 사진입니다. 제목에서 *별표*로 감싼 글자는 금색으로 강조되고, 줄을 바꾸면 그대로 줄이 바뀝니다.', page: 'index.html',
       fields: [
         { k: 'eyebrow', label: '윗줄 작은 글씨', max: 80 },
@@ -85,10 +100,33 @@
   function fieldHtml(f, v) {
     var lab = '<span>' + esc(f.label) + '</span>';
     if (f.type === 'check') return '<label class="adm-f">' + lab + '<span style="padding-top:9px"><input type="checkbox" data-n="' + f.k + '"' + (v ? ' checked' : '') + '> 켜기</span></label>';
+    if (f.type === 'datetime') return '<label class="adm-f">' + lab + '<div><input type="datetime-local" class="adm-dt" data-n="' + f.k + '" value="' + esc(dtValue(v)) + '">' +
+      '<button class="linkbtn small" type="button" data-act="dt-clear" style="margin-left:8px">비우기</button>' +
+      (f.hint ? '<p class="meta" style="margin-top:6px">' + esc(f.hint) + '</p>' : '') + '</div></label>';
     if (f.type === 'img') return '<div class="adm-f">' + lab + '<div>' + imgBox(f.k, v, f.folder) + (f.hint ? '<p class="meta" style="margin-top:6px">' + esc(f.hint) + '</p>' : '') + '</div></div>';
     var attrs = ' data-n="' + f.k + '"' + (f.max ? ' maxlength="' + f.max + '"' : '') + (f.ph ? ' placeholder="' + esc(f.ph) + '"' : '');
     if (f.type === 'area') return '<label class="adm-f">' + lab + '<textarea' + attrs + (f.tall ? ' class="tall"' : '') + '>' + esc(v || '') + '</textarea></label>';
     return '<label class="adm-f">' + lab + '<input type="text"' + attrs + ' value="' + esc(v || '') + '"></label>';
+  }
+  function dtValue(v) {
+    v = String(v || '').trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(v)) return v + 'T23:59';
+    return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(v) ? v.slice(0, 16) : '';
+  }
+  function dtText(v) {
+    var m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
+    return m ? m[1] + '년 ' + (+m[2]) + '월 ' + (+m[3]) + '일 ' + m[4] + ':' + m[5] : '';
+  }
+  // 게시 기간 상태 한 줄
+  function periodHtml(v) {
+    v = v || {};
+    var end = v.end || (v.until ? dtValue(v.until) : '');
+    var st = C.periodState({ start: v.start, end: end });
+    var range = (v.start ? dtText(v.start) : '저장 즉시') + ' ~ ' + (end ? dtText(end) : '끌 때까지');
+    var txt = !v.on ? '꺼져 있음' :
+      st === 'before' ? '예약됨 · 시작 일시가 되면 보입니다' :
+      st === 'after' ? '게시 기간이 끝나 보이지 않습니다' : '지금 홈페이지에 보이는 중';
+    return '<b class="adm-st ' + (v.on ? st : 'off') + '">' + esc(txt) + '</b><span class="muted">게시 기간 · ' + esc(range) + '</span>';
   }
   function rowHtml(cols, r) {
     r = r || {};
@@ -113,7 +151,8 @@
     return '<section class="adm-sec" data-sec="' + sec.key + '"><h3>' + esc(sec.title) + '</h3>' +
       '<p class="hint">' + esc(sec.hint) + ' <a href="' + esc(sec.page) + '" target="_blank" rel="noopener">페이지 보기 ↗</a></p>' +
       (sec.lists || []).map(function (l) { return listHtml(l, v[l.k]); }).join('') +
-      (sec.fields || []).map(function (f) { return fieldHtml(f, v[f.k]); }).join('') +
+      (sec.fields || []).map(function (f) { return fieldHtml(f, f.k === 'end' && !v.end && v.until ? v.until : v[f.k]); }).join('') +
+      (sec.period ? '<p class="adm-period" data-period>' + periodHtml(v) + '</p>' : '') +
       '<div class="adm-save"><span class="muted">' + (row ? '마지막 저장 ' + esc(when(row.updated_at) || '이 브라우저') : '아직 저장한 적 없음 · 지금 홈페이지에 적힌 기본 내용') + '</span>' +
       (row ? '<button class="linkbtn small" type="button" data-act="reset">기본 내용으로 되돌리기</button>' : '') +
       '<button class="btn btn-green btn-sm" type="button" data-act="save">저장</button></div><div data-msg></div></section>';
@@ -139,8 +178,10 @@
   }
   function check(sec, v) {
     if (sec.key === 'banner' && v.on && !v.text) return '배너를 켜려면 알림 문구를 적어 주세요.';
+    if (sec.key === 'popup' && v.on && !v.title && !v.body && !v.image) return '팝업을 띄우려면 제목이나 안내 문구를 적어 주세요.';
+    if (sec.period && v.start && v.end && C.kst(v.end) <= C.kst(v.start)) return '게시 종료 일시는 시작 일시보다 뒤여야 합니다.';
     var links = [];
-    if (sec.key === 'banner' && v.link) links.push(v.link);
+    if ((sec.key === 'banner' || sec.key === 'popup') && v.link) links.push(v.link);
     if (sec.key === 'church') ['youtube'].forEach(function (k) { if (v[k]) links.push(v[k]); });
     if (sec.key === 'home_news') v.items.forEach(function (it) { if (it.link) links.push(it.link); });
     for (var i = 0; i < links.length; i++) {
@@ -187,6 +228,10 @@
         var wrap = btn.parentNode;
         $('input[type=hidden]', wrap).value = '';
         $('img', wrap).src = 'data:image/gif;base64,R0lGODlhAQABAAAAACw=';
+      } else if (act === 'dt-clear') {
+        e.preventDefault();
+        btn.parentNode.querySelector('input').value = '';
+        updatePeriod(sec, box);
       } else if (act === 'save') {
         var v = collect(sec, box), bad = check(sec, v);
         if (bad) { note(msgEl, 'err', bad); return; }
@@ -207,6 +252,16 @@
         }).catch(function (err) { note(msgEl, 'err', err.message); });
       }
     });
+    function updatePeriod(sec, box) {
+      var p = $('[data-period]', box); if (p) p.innerHTML = periodHtml(collect(sec, box));
+    }
+    function onPeriodInput(e) {
+      var box = e.target.closest && e.target.closest('[data-sec]'); if (!box) return;
+      var sec = SECTIONS.filter(function (s) { return s.key === box.getAttribute('data-sec'); })[0];
+      if (sec && sec.period) updatePeriod(sec, box);
+    }
+    panel.addEventListener('input', onPeriodInput);
+    panel.addEventListener('change', onPeriodInput);
     panel.addEventListener('change', function (e) {
       var inp = e.target;
       if (inp.type !== 'file' || !inp.files || !inp.files[0]) return;
