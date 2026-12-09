@@ -387,10 +387,10 @@ a.n-card:hover{border-color:var(--gold);transform:translateY(-2px)}
 /* 고정 메뉴 아래로 앵커 제목이 가려지지 않게 */
 section[id]{scroll-margin-top:124px}
 /* 배경 이미지 (힉스필드 생성) */
-.hero.has-bg{background:linear-gradient(90deg,rgba(20,46,37,.94) 0%,rgba(20,46,37,.82) 42%,rgba(20,46,37,.35) 75%,rgba(20,46,37,.15) 100%),url(img/hero-church.jpg) right center/cover no-repeat,#17342a}
+.hero.has-bg{background:linear-gradient(90deg,rgba(20,46,37,.94) 0%,rgba(20,46,37,.82) 42%,rgba(20,46,37,.35) 75%,rgba(20,46,37,.15) 100%),var(--hero-img,url(img/hero-church.jpg)) right center/cover no-repeat,#17342a}
 .hero.has-bg::after{background:radial-gradient(500px 300px at 10% 110%,rgba(255,255,255,.06),transparent 70%)}
 .hero.has-bg .wheat{display:none}
-@media (max-width:960px){.hero.has-bg{background:linear-gradient(180deg,rgba(20,46,37,.9),rgba(20,46,37,.78)),url(img/hero-church.jpg) 70% center/cover no-repeat,#17342a}}
+@media (max-width:960px){.hero.has-bg{background:linear-gradient(180deg,rgba(20,46,37,.9),rgba(20,46,37,.78)),var(--hero-img,url(img/hero-church.jpg)) 70% center/cover no-repeat,#17342a}}
 .page-hero.has-bg{background:linear-gradient(100deg,rgba(20,46,37,.93) 0%,rgba(20,46,37,.8) 45%,rgba(20,46,37,.45) 100%),var(--bg) center/cover no-repeat,#17342a}
 .page-hero.has-bg::after{opacity:.5}
 .photo{border-radius:var(--radius);overflow:hidden;background:#e9e5d9}
@@ -474,3 +474,50 @@ section[id]{scroll-margin-top:124px}
 .post-body ul,.post-body ol{padding-left:1.6em;margin:8px 0}
 .post-body blockquote{border-left:3px solid var(--gold);background:#faf6ec;padding:8px 14px;margin:10px 0;color:#3d4642}
 @media (max-width:720px){.rte-btn{min-width:30px;padding:0 7px}.rte-area{min-height:240px}}
+
+/* ---------- 관리자 화면에서 고치는 내용 ---------- */
+.site-banner{background:var(--gold);color:#1d2a24;font-size:14px;font-weight:700;text-align:center}
+.site-banner .wrap{padding:9px 20px}
+.site-banner a{color:inherit;text-decoration:none}
+.site-banner a:hover{text-decoration:underline}
+.vref{font-size:15px;color:var(--muted)}
+.s-list a{display:block;color:inherit;text-decoration:none}
+.s-list a:hover b{color:var(--green);text-decoration:underline}
+.video.has-video{display:block;background:#000}
+.video.has-video iframe{width:100%;height:100%;border:0;display:block}
+.copy .f-admin{opacity:.7}
+.copy .f-admin:hover{opacity:1;color:#fff}
+
+/* ---------- 관리자 화면 ---------- */
+.adm-login{max-width:420px;margin:48px auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
+.adm-login h2{font-size:22px;margin-bottom:6px}
+.adm-login label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
+.adm-login input{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit}
+.adm-login .btn{width:100%;margin-top:20px;justify-content:center}
+.adm-login .alt{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+.adm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:28px 0 8px}
+.adm-tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:24px}
+.adm-tabs button{background:none;border:0;border-bottom:3px solid transparent;padding:10px 14px;font:inherit;font-weight:700;color:var(--muted);cursor:pointer}
+.adm-tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--gold)}
+.adm-sec{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:20px}
+.adm-sec h3{font-size:18px;color:var(--green);margin-bottom:4px}
+.adm-sec .hint{font-size:13px;color:var(--muted);margin-bottom:14px}
+.adm-sec .meta{font-size:12px;color:var(--muted)}
+.adm-f{display:grid;grid-template-columns:150px 1fr;gap:10px 14px;align-items:start;margin-bottom:10px}
+.adm-f>span{font-size:14px;font-weight:700;padding-top:9px}
+.adm-f input[type=text],.adm-f textarea,.adm-rows input[type=text]{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff}
+.adm-f textarea{min-height:90px;resize:vertical;line-height:1.6}
+.adm-f textarea.tall{min-height:220px}
+.adm-rows{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.adm-row{display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:#faf8f2;border:1px solid var(--line);border-radius:10px;padding:8px}
+.adm-row input[type=text]{flex:1 1 140px;min-width:0}
+.adm-row label.chk{font-size:13px;white-space:nowrap;display:flex;gap:4px;align-items:center}
+.adm-row .ib{border:1px solid var(--line);background:#fff;border-radius:7px;width:30px;height:30px;cursor:pointer;font-size:14px;line-height:1}
+.adm-row .ib:hover{border-color:var(--green)}
+.adm-row .ib.del:hover{border-color:#b3261e;color:#b3261e}
+.adm-img{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.adm-img img{width:120px;height:80px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#eee}
+.adm-img img.sq{width:72px;height:72px;border-radius:50%}
+.adm-save{position:sticky;bottom:0;background:rgba(251,250,246,.95);backdrop-filter:blur(4px);padding:12px 0;display:flex;gap:10px;align-items:center;justify-content:flex-end;border-top:1px solid var(--line);margin-top:8px;z-index:5}
+.adm-save .muted{margin-right:auto;font-size:13px}
+@media (max-width:720px){.adm-f{grid-template-columns:1fr}.adm-f>span{padding-top:0}.adm-sec{padding:18px 16px}}

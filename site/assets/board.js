@@ -187,7 +187,7 @@
   function renderAuthBar() {
     var el = $('#authbar'); if (!el) return;
     var u = S.user, left, right;
-    var admin = canManage(u) ? '<a class="linkbtn" href="admin.html">회원·기관 관리</a>' : '';
+    var admin = canManage(u) ? '<a class="linkbtn" href="admin.html">관리자</a>' : '';
     if (D.mode === 'demo') {
       var opts = Object.keys(D.demoUsers).map(function (k) {
         return '<option value="' + k + '"' + (D.demoKey() === k ? ' selected' : '') + '>' + esc(D.demoUsers[k].label) + '</option>';
@@ -776,4 +776,5 @@
   }
   window.addEventListener('hashchange', function () { if (document.body.getAttribute('data-page') === 'board') route(); });
   document.addEventListener('DOMContentLoaded', boot);
+  window.MSBoard = { reload: boot };
 })();

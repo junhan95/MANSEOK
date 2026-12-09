@@ -40,11 +40,11 @@
     </a>
     <nav class="menu" id="menu">
       <a href="about.html">교회소개</a>
+      <a href="news.html">교회소식</a>
       <a href="worship.html" class="active" aria-current="page">예배안내</a>
-      <a href="ministry.html">사역</a>
       <a href="sermon.html">설교</a>
       <a href="community.html">커뮤니티</a>
-      <a href="news.html">교회소식</a>
+      <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
     <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
@@ -65,7 +65,7 @@
 
 <section class="block"><div class="wrap">
   <h2 class="serif" id="sunday">주일 예배</h2>
-  <div class="table-wrap"><table class="sched">
+  <div class="table-wrap" data-w="sunday"><table class="sched">
     <tr><th>예배</th><th>시간</th><th>안내</th></tr>
     <tr><td>주일 1부 예배</td><td>오전 9:00</td><td>경배와 찬양 · 쉘라 찬양팀</td></tr>
     <tr><td>주일 2부 예배</td><td>오전 11:00</td><td>성가대 찬양 · 임마누엘 성가대</td></tr>
@@ -74,7 +74,7 @@
   </table></div>
 
   <h2 class="serif" id="weekday" style="margin-top:56px">주중 예배</h2>
-  <div class="table-wrap"><table class="sched">
+  <div class="table-wrap" data-w="weekday"><table class="sched">
     <tr><th>예배</th><th>시간</th><th>안내</th></tr>
     <tr><td>수요 저녁 예배</td><td>수요일 오후 7:30</td><td>찬양 · 말씀 · 주기도문</td></tr>
     <tr><td>금요 심야 기도회</td><td>금요일 오후 9:00</td><td>찬양 쉘라 찬양팀 · 인도 담임목사</td></tr>
@@ -83,7 +83,7 @@
   </table></div>
 
   <h2 class="serif" id="nextgen" style="margin-top:56px">다음세대 예배</h2>
-  <div class="table-wrap"><table class="sched">
+  <div class="table-wrap" data-w="nextgen"><table class="sched">
     <tr><th>부서</th><th>대상</th><th>시간</th></tr>
     <tr><td>주일학교</td><td>어린이</td><td>주일 오전 10:30</td></tr>
     <tr><td>학생부</td><td>중 · 고등학생</td><td>주일 오전 11:00</td></tr>
@@ -113,23 +113,25 @@
       <div>
         <div class="brand">만석중앙교회</div>
         <address>
-          경기도 안양시 만안구 양화로 222 (석수동)<br>
-          Tel. 070-4334-0039 · 담임목사 배현준<br>
-          대한예수교장로회(백석)
+          <span data-c="church.address">경기도 안양시 만안구 양화로 222 (석수동)</span><br>
+          Tel. <a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a> · 담임목사 <span data-c="church.pastor">배현준</span><br>
+          <span data-c="church.denomination">대한예수교장로회(백석)</span>
         </address>
       </div>
       <div class="f-links">
-        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener">다음 카페</a>
+        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener" data-href="church.youtube">YouTube</a>
+        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener" data-href="church.cafe">다음 카페</a>
         <a href="https://place.map.kakao.com/8967717" target="_blank" rel="noopener">카카오맵</a>
         <a href="newcomer.html">새가족 안내</a>
       </div>
     </div>
-    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a> · <a href="admin.html" class="f-admin">관리자</a></p>
   </div>
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/content.js"></script>
 <script src="assets/schedule.js"></script>
 </body>
 </html>

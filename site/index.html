@@ -40,11 +40,11 @@
     </a>
     <nav class="menu" id="menu">
       <a href="about.html">교회소개</a>
+      <a href="news.html">교회소식</a>
       <a href="worship.html">예배안내</a>
-      <a href="ministry.html">사역</a>
       <a href="sermon.html">설교</a>
       <a href="community.html">커뮤니티</a>
-      <a href="news.html">교회소식</a>
+      <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
     <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
@@ -63,9 +63,9 @@
   </svg>
   <div class="wrap hero-inner">
     <div>
-      <p class="eyebrow">MANSUK JUNGANG CHURCH · SINCE 1982</p>
-      <h1 class="serif"><em>섬김과 나눔</em>이<br>있는 교회</h1>
-      <p class="lead">하나님의 말씀이 살아 숨 쉬는 교회. 1982년부터 석수동에서 함께 예배하고 찬양해 온 만석중앙교회에 오신 여러분을 진심으로 환영합니다.</p>
+      <p class="eyebrow" data-c="hero.eyebrow">MANSUK JUNGANG CHURCH · SINCE 1982</p>
+      <h1 class="serif" data-c="hero.title"><em>섬김과 나눔</em>이<br>있는 교회</h1>
+      <p class="lead" data-c="hero.lead">하나님의 말씀이 살아 숨 쉬는 교회. 1982년부터 석수동에서 함께 예배하고 찬양해 온 만석중앙교회에 오신 여러분을 진심으로 환영합니다.</p>
       <div class="hero-cta">
         <a href="#worship" class="btn btn-gold">예배 시간 보기</a>
         <a href="#location" class="btn btn-ghost">오시는 길</a>
@@ -73,7 +73,7 @@
     </div>
     <div class="hero-card">
       <h3>예배 시간</h3>
-      <ul>
+      <ul data-w="home">
         <li><b>주일 1부 예배</b><span>오전 9:00</span></li>
         <li><b>주일 2부 예배</b><span>오전 11:00</span></li>
         <li><b>주일 오후 찬양 예배</b><span>오후 3:00</span></li>
@@ -87,14 +87,16 @@
 
 <section id="about" class="about">
   <div class="wrap about-grid">
-    <div class="pastor-photo photo"><img src="assets/img/photo-pastor.jpg" alt="담임목사 배현준" width="900" height="1125" loading="lazy"></div>
+    <div class="pastor-photo photo"><img src="assets/img/photo-pastor.jpg" alt="담임목사 배현준" width="900" height="1125" loading="lazy" data-p="photo"></div>
     <div>
       <p class="eyebrow" style="color:var(--gold);letter-spacing:.18em;font-size:13px">WELCOME</p>
       <h2 class="serif" style="font-size:clamp(26px,3.4vw,36px)">담임목사 인사말</h2>
-      <blockquote class="serif">“수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라” <span style="font-size:15px;color:var(--muted)">(마 11:28)</span></blockquote>
+      <blockquote class="serif" data-p="verse">“수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라” <span class="vref">(마 11:28)</span></blockquote>
+      <div data-p="body">
       <p>만석중앙교회 홈페이지를 찾아주신 여러분을 주님의 이름으로 환영합니다. 우리 교회는 말씀과 예배를 중심에 두고, 다음세대와 청년을 세우며, 지역과 열방을 섬기는 공동체입니다.</p>
       <p>처음 오시는 분도 편안하게 머물 수 있는 교회, 함께 웃고 함께 기도하는 가족 같은 교회가 되기를 소망합니다. <span class="todo">인사말 원고 교체</span></p>
-      <p class="sign"><small>담임목사</small>배현준</p>
+      </div>
+      <p class="sign"><small>담임목사</small><span data-c="church.pastor">배현준</span></p>
       <a href="about.html" class="s-more">교회 소개 더 보기 →</a>
       <div class="facts">
         <span class="chip">대한예수교장로회(백석)</span>
@@ -112,7 +114,7 @@
       <h2 class="serif">예배 안내</h2>
       <p>말씀과 찬양과 기도로 주님의 임재를 체험하는 예배에 초대합니다.</p>
     </div>
-    <div class="worship-grid">
+    <div class="worship-grid" data-w="grid">
       <div class="w-card">
         <h3>주일 예배</h3>
         <div class="w-row"><span>1부 예배</span><span>오전 9:00</span></div>
@@ -183,14 +185,14 @@
       <p>유튜브 채널과 연결해 최신 설교 영상이 자동으로 표시되도록 구성할 수 있습니다.</p>
     </div>
     <div class="sermon-grid">
-      <div class="video">
+      <div class="video" data-sermon="video">
         <div style="text-align:center">
           <div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
           최신 설교 영상 (유튜브 임베드 자리)
         </div>
       </div>
       <div>
-        <ul class="s-list">
+        <ul class="s-list" data-sermon="list">
           <li><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.12.06</span></li>
           <li><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.29</span></li>
           <li><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.22</span></li>
@@ -208,7 +210,7 @@
       <h2 class="serif">교회 소식</h2>
       <p><a href="news.html" style="color:var(--green);font-weight:700">전체 소식 보기 →</a></p>
     </div>
-    <div class="news-grid">
+    <div class="news-grid" data-list="home_news">
       <a class="n-card" href="news.html#hwabo"><span class="tag">교회 화보</span><h3>행복한 사람들 2026년 12월호</h3><p>11월 권사회 헌신예배와 감사하는 날 소식을 화보로 만나보세요. (PDF 13쪽)</p><time>2026.12.08</time></a>
       <a class="n-card" href="news.html#schedule"><span class="tag">2027 일정</span><h3>2027년 기관 헌신예배 · 청소 담당</h3><p>매월 넷째 주일 기관 헌신예배 순서와 월별 청소 담당 기관을 확인하세요.</p><time>2026.12.08</time></a>
       <div class="n-card"><span class="tag">주보</span><h3>12월 둘째 주 주보</h3><p>이번 주 주보를 PDF로 확인하실 수 있습니다.</p><time>2026.12.07 · 예시</time></div>
@@ -232,15 +234,15 @@
       </div>
       <div class="loc-info">
         <dl>
-          <dt>주소</dt><dd>경기도 안양시 만안구 양화로 222<br><span style="color:var(--muted);font-size:14px">(지번) 석수동 293-1 · 우편번호 13968</span></dd>
-          <dt>전화</dt><dd><a href="tel:070-4334-0039">070-4334-0039</a></dd>
+          <dt>주소</dt><dd><span data-c="church.address">경기도 안양시 만안구 양화로 222</span><br><span style="color:var(--muted);font-size:14px" data-c="church.address_note">(지번) 석수동 293-1 · 우편번호 13968</span></dd>
+          <dt>전화</dt><dd><a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a></dd>
           <dt>지하철</dt><dd>1호선 관악역 1번 출구<br>도보 약 15분 (약 900m)</dd>
           <dt>자동차</dt><dd>관악역·광명역에서 약 5분</dd>
           <dt>주차</dt><dd>교회 주차장 안내 <span class="todo">확인</span></dd>
         </dl>
         <div class="btns">
           <a class="btn btn-green" href="https://map.kakao.com/link/to/8967717" target="_blank" rel="noopener">길찾기</a>
-          <a class="btn btn-line" href="tel:070-4334-0039">전화하기</a>
+          <a class="btn btn-line" href="tel:070-4334-0039" data-tel>전화하기</a>
         </div>
       </div>
     </div>
@@ -265,23 +267,25 @@
       <div>
         <div class="brand">만석중앙교회</div>
         <address>
-          경기도 안양시 만안구 양화로 222 (석수동)<br>
-          Tel. 070-4334-0039 · 담임목사 배현준<br>
-          대한예수교장로회(백석)
+          <span data-c="church.address">경기도 안양시 만안구 양화로 222 (석수동)</span><br>
+          Tel. <a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a> · 담임목사 <span data-c="church.pastor">배현준</span><br>
+          <span data-c="church.denomination">대한예수교장로회(백석)</span>
         </address>
       </div>
       <div class="f-links">
-        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener">다음 카페</a>
+        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener" data-href="church.youtube">YouTube</a>
+        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener" data-href="church.cafe">다음 카페</a>
         <a href="https://place.map.kakao.com/8967717" target="_blank" rel="noopener">카카오맵</a>
         <a href="newcomer.html">새가족 안내</a>
       </div>
     </div>
-    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a> · <a href="admin.html" class="f-admin">관리자</a></p>
   </div>
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/content.js"></script>
 <script src="assets/schedule.js"></script>
 </body>
 </html>

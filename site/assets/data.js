@@ -15,7 +15,7 @@
 
   var ROLES = { admin: '관리자', staff: '교역자', member: '성도', pending: '가입 정보 입력 전', blocked: '이용 제한' };
   var TITLES = ['담임목사', '목사', '강도사', '전도사', '장로', '권사', '안수집사', '집사', '성도', '청년', '학생', '교사'];
-  var PROVIDERS = { google: '구글', kakao: '카카오', 'custom:naver': '네이버', email: '이메일' };
+  var PROVIDERS = { google: '구글', kakao: '카카오', 'custom:naver': '네이버', email: '아이디' };
   var MAX_UPLOAD = 50 * 1024 * 1024;   // 파일당 50MB (Supabase 무료 요금제 최대)
   var LEVELS = {
     read:  { public: '전체 공개', member: '성도 전용', group: '기관 회원 전용' },
@@ -221,6 +221,21 @@
       dsave(db); return Promise.resolve();
     },
     signOut: function () { sset(UKEY, 'guest'); return Promise.resolve(); },
+    signInPassword: function () { return fail('데모 모드에서는 아이디 로그인이 동작하지 않습니다. 위의 "사용자 전환"에서 관리자를 골라 주세요.'); },
+    // 홈페이지 내용: 데모 모드에서는 이 브라우저에만 저장 (content.js 의 저장값과 같은 곳)
+    getSettings: function () {
+      var c = (global.MSContent && global.MSContent.readCache()) || {};
+      return Promise.resolve(Object.keys(c).map(function (k) { return { key: k, value: c[k], updated_at: null }; }));
+    },
+    saveSetting: function (key, value) {
+      if (!global.MSContent) return fail('content.js 가 없습니다.');
+      var c = global.MSContent.readCache() || {};
+      if (value == null) delete c[key]; else c[key] = value;
+      global.MSContent.writeCache(c);
+      return Promise.resolve();
+    },
+    uploadSiteImage: function () { return fail('데모 모드에서는 사진을 올릴 수 없습니다. 사진 주소(https://…)를 직접 넣어 주세요.'); },
+
     listGroups: function () { return Promise.resolve(clone(dload().groups)); },
     listBoards: function () { return Promise.resolve(clone(dload().boards).sort(function (a, b) { return a.sort - b.sort; })); },
 
@@ -395,6 +410,30 @@
       chk(await sb.rpc('complete_signup', { p_name: name, p_title: title, p_groups: groups || [] }));
     },
     signOut: async function () { chk(await sb.auth.signOut()); },
+    // 관리자 아이디 로그인: 아이디(MANSEOK) → Supabase 이메일 계정(manseok@manseokchurch.org)
+    signInPassword: async function (id, password) {
+      id = String(id || '').trim();
+      var email = id.indexOf('@') >= 0 ? id : id.toLowerCase() + '@manseokchurch.org';
+      var r = await sb.auth.signInWithPassword({ email: email, password: password });
+      if (r.error) throw new Error(/invalid/i.test(r.error.message) ? '아이디 또는 비밀번호가 맞지 않습니다.' : r.error.message);
+    },
+    getSettings: async function () { return chk(await sb.from('site_settings').select('key,value,updated_at')); },
+    saveSetting: async function (key, value) {
+      if (value == null) chk(await sb.from('site_settings').delete().eq('key', key));
+      else chk(await sb.from('site_settings').upsert({ key: key, value: value }, { onConflict: 'key' }));
+    },
+    // 홈페이지 사진: 공개 버킷 site-media 에 올리고 공개 주소를 돌려줌
+    uploadSiteImage: async function (file, folder) {
+      if (!/^image\/(jpeg|png|webp|gif)$/.test(file.type)) throw new Error('JPG · PNG · WEBP · GIF 사진만 올릴 수 있습니다.');
+      file = await shrinkImage(file);
+      if (file.size > 10 * 1024 * 1024) throw new Error('사진은 10MB까지 올릴 수 있습니다.');
+      var ext = file.type === 'image/jpeg' ? 'jpg' : file.type.split('/')[1];
+      var id = (global.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
+      var path = String(folder || 'misc').replace(/[^a-z_]/g, '') + '/' + id + '.' + ext;
+      chk(await sb.storage.from('site-media').upload(path, file, { contentType: file.type, upsert: false }));
+      return sb.storage.from('site-media').getPublicUrl(path).data.publicUrl;
+    },
+
     listGroups: async function () { return chk(await sb.from('groups').select('*').order('sort')); },
     listBoards: async function () { return chk(await sb.from('boards').select('*').order('sort')); },
 

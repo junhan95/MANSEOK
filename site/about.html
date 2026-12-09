@@ -40,11 +40,11 @@
     </a>
     <nav class="menu" id="menu">
       <a href="about.html" class="active" aria-current="page">교회소개</a>
+      <a href="news.html">교회소식</a>
       <a href="worship.html">예배안내</a>
-      <a href="ministry.html">사역</a>
       <a href="sermon.html">설교</a>
       <a href="community.html">커뮤니티</a>
-      <a href="news.html">교회소식</a>
+      <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
     <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
@@ -64,14 +64,14 @@
 <main>
 
 <section class="block" id="greeting"><div class="wrap about-grid">
-  <div class="pastor-photo photo"><img src="assets/img/photo-pastor.jpg" alt="담임목사 배현준" width="900" height="1125" loading="lazy"></div>
+  <div class="pastor-photo photo"><img src="assets/img/photo-pastor.jpg" alt="담임목사 배현준" width="900" height="1125" loading="lazy" data-p="photo"></div>
   <div class="prose">
-    <h2 class="serif">담임목사 인사말 <span class="todo">원고 교체</span></h2>
-    <blockquote class="serif" style="font-size:22px;color:var(--green);border-left:3px solid var(--gold);padding-left:18px;margin-bottom:22px">“수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라” <span style="font-size:14px;color:var(--muted)">(마 11:28)</span></blockquote>
-    <p>만석중앙교회 홈페이지를 찾아주신 여러분을 주님의 이름으로 환영합니다.</p>
+    <h2 class="serif">담임목사 인사말 <span class="todo" data-todo="pastor">원고 교체</span></h2>
+    <blockquote class="serif" data-p="verse" style="font-size:22px;color:var(--green);border-left:3px solid var(--gold);padding-left:18px;margin-bottom:22px">“수고하고 무거운 짐 진 자들아 다 내게로 오라 내가 너희를 쉬게 하리라” <span class="vref">(마 11:28)</span></blockquote>
+    <div data-p="body"><p>만석중앙교회 홈페이지를 찾아주신 여러분을 주님의 이름으로 환영합니다.</p>
     <p>우리 교회는 말씀과 예배를 중심에 두고, 다음세대와 청년을 세우며, 지역과 열방을 섬기는 공동체입니다. 처음 오시는 분도 편안하게 머물 수 있는 교회, 함께 웃고 함께 기도하는 가족 같은 교회가 되기를 소망합니다.</p>
-    <p>이곳에서 하나님의 풍성한 은혜를 누리시기를 축복합니다.</p>
-    <p class="sign"><small>담임목사</small>배현준</p>
+    <p>이곳에서 하나님의 풍성한 은혜를 누리시기를 축복합니다.</p></div>
+    <p class="sign"><small>담임목사</small><span data-c="church.pastor">배현준</span></p>
     <div class="card" style="margin-top:24px"><h3>약력 <span class="todo">확인</span></h3><p>학력 · 경력 · 섬김 이력이 들어갑니다.</p></div>
   </div>
 </div></section>
@@ -115,8 +115,8 @@
 </div></section>
 
 <section class="block" id="history"><div class="wrap">
-  <h2 class="serif">연혁 <span class="todo">연혁 자료 필요</span></h2>
-  <ul class="timeline">
+  <h2 class="serif">연혁 <span class="todo" data-todo="history">연혁 자료 필요</span></h2>
+  <ul class="timeline" data-list="history">
     <li><b>1982. 9. 12</b><span>만석중앙교회 설립</span></li>
     <li><b>○○○○년</b><span>현 예배당(양화로 222) 입당</span></li>
     <li><b>○○○○년</b><span>배현준 목사 담임목사 취임</span></li>
@@ -127,13 +127,13 @@
 
 <section class="block" id="people" style="background:#fff"><div class="wrap">
   <h2 class="serif">섬기는 사람들</h2>
-  <div class="people">
+  <div class="people" data-list="people">
     <div class="person"><div class="ph photo"><img src="assets/img/photo-pastor.jpg" alt="" loading="lazy" style="object-position:center 15%"></div><b>배현준 목사</b><span>담임목사 · Senior Pastor</span></div>
     <div class="person"><div class="ph"></div><b>황영조 목사</b><span>원로목사 · Emeritus Pastor</span></div>
     <div class="person"><div class="ph"></div><b>김영학 목사</b><span>교육목사</span></div>
     <div class="person"><div class="ph"></div><b>허동호 강도사</b><span>강도사</span></div>
   </div>
-  <p class="note">찬양: 쉘라 찬양팀 · 임마누엘 성가대</p>
+  <p class="note" data-c="people.note">찬양: 쉘라 찬양팀 · 임마누엘 성가대</p>
 </div></section>
 </main>
 
@@ -143,22 +143,24 @@
       <div>
         <div class="brand">만석중앙교회</div>
         <address>
-          경기도 안양시 만안구 양화로 222 (석수동)<br>
-          Tel. 070-4334-0039 · 담임목사 배현준<br>
-          대한예수교장로회(백석)
+          <span data-c="church.address">경기도 안양시 만안구 양화로 222 (석수동)</span><br>
+          Tel. <a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a> · 담임목사 <span data-c="church.pastor">배현준</span><br>
+          <span data-c="church.denomination">대한예수교장로회(백석)</span>
         </address>
       </div>
       <div class="f-links">
-        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener">다음 카페</a>
+        <a href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener" data-href="church.youtube">YouTube</a>
+        <a href="https://cafe.daum.net/mansuk1318" target="_blank" rel="noopener" data-href="church.cafe">다음 카페</a>
         <a href="https://place.map.kakao.com/8967717" target="_blank" rel="noopener">카카오맵</a>
         <a href="newcomer.html">새가족 안내</a>
       </div>
     </div>
-    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a></p>
+    <p class="copy">© 2026 Manseok Central Church. All rights reserved. · <a href="privacy.html">개인정보처리방침</a> · <a href="admin.html" class="f-admin">관리자</a></p>
   </div>
 </footer>
 
 <script src="assets/main.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/content.js"></script>
 </body>
 </html>
