@@ -216,10 +216,19 @@
   function renderCommunity() {
     var root = $('#community'); if (!root) return;
     var u = S.user;
-    root.innerHTML = D.CATEGORIES.map(function (cat) {
+    var quick = D.CATEGORIES.map(function (cat) {
       var list = S.boards.filter(function (b) { return b.category === cat.key; });
       if (!list.length) return '';
-      return '<div class="cat"><h2 class="serif cat-title">' + esc(cat.name) + '</h2><div class="board-cards">' +
+      return '<div class="qrow"><a class="qcat" href="#cat-' + esc(cat.key) + '">' + esc(cat.name) + '</a><div class="qlinks">' +
+        list.map(function (b) {
+          var locked = !P.canRead(u, b);
+          return '<a href="board.html#' + esc(b.slug) + '"' + (locked ? ' class="locked" title="' + esc(levelText(b).read) + ' 게시판"' : '') + '>' + esc(b.name) + '</a>';
+        }).join('') + '</div></div>';
+    }).join('');
+    root.innerHTML = (quick ? '<nav class="quick" aria-label="게시판 바로가기">' + quick + '</nav>' : '') + D.CATEGORIES.map(function (cat) {
+      var list = S.boards.filter(function (b) { return b.category === cat.key; });
+      if (!list.length) return '';
+      return '<div class="cat" id="cat-' + esc(cat.key) + '"><h2 class="serif cat-title">' + esc(cat.name) + '</h2><div class="board-cards">' +
         list.map(function (b) {
           var lv = levelText(b);
           return '<div class="b-card" data-board="' + esc(b.slug) + '">' +
