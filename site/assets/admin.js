@@ -52,8 +52,7 @@
         { k: 'tel', label: '전화번호', max: 30 },
         { k: 'pastor', label: '담임목사 성함', max: 20 },
         { k: 'denomination', label: '교단', max: 40 },
-        { k: 'youtube', label: '유튜브 채널 주소', ph: 'https://www.youtube.com/@…', max: 300 },
-        { k: 'cafe', label: '다음 카페 주소', ph: '비우면 링크를 숨깁니다', max: 300 }
+        { k: 'youtube', label: '유튜브 채널 주소', ph: 'https://www.youtube.com/@…', max: 300 }
       ] },
     { key: 'pastor', title: '담임목사 인사말', hint: '메인 화면과 교회소개 페이지에 보입니다. 문단 사이는 빈 줄 하나로 나눕니다.', page: 'about.html#greeting',
       fields: [
@@ -142,7 +141,7 @@
     if (sec.key === 'banner' && v.on && !v.text) return '배너를 켜려면 알림 문구를 적어 주세요.';
     var links = [];
     if (sec.key === 'banner' && v.link) links.push(v.link);
-    if (sec.key === 'church') ['youtube', 'cafe'].forEach(function (k) { if (v[k]) links.push(v[k]); });
+    if (sec.key === 'church') ['youtube'].forEach(function (k) { if (v[k]) links.push(v[k]); });
     if (sec.key === 'home_news') v.items.forEach(function (it) { if (it.link) links.push(it.link); });
     for (var i = 0; i < links.length; i++) {
       if (!C.safeLink(links[i])) return '주소 "' + links[i] + '" 를 쓸 수 없습니다. https:// 로 시작하는 주소나 board.html#notice 같은 홈페이지 안 주소를 넣어 주세요.';

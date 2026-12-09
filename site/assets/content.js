@@ -19,8 +19,7 @@
       tel: '070-4334-0039',
       pastor: '배현준',
       denomination: '대한예수교장로회(백석)',
-      youtube: 'https://www.youtube.com/@만석중앙교회',
-      cafe: 'https://cafe.daum.net/mansuk1318'
+      youtube: 'https://www.youtube.com/@만석중앙교회'
     },
     banner: { on: false, text: '', link: '' },
     hero: {
@@ -118,7 +117,7 @@
     church: function (c) {
       ['address', 'address_note', 'tel', 'pastor', 'denomination'].forEach(function (k) { if (c[k] != null) text('[data-c="church.' + k + '"]', c[k]); });
       if (c.tel) $$('[data-tel]').forEach(function (a) { a.setAttribute('href', telHref(c.tel)); if (a.hasAttribute('data-tel-text')) a.textContent = c.tel; });
-      ['youtube', 'cafe'].forEach(function (k) {
+      ['youtube'].forEach(function (k) {
         var u = safeLink(c[k]);
         $$('[data-href="church.' + k + '"]').forEach(function (a) { if (u) { a.setAttribute('href', u); a.hidden = false; } else a.hidden = true; });
       });
