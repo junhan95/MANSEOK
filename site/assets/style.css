@@ -385,3 +385,34 @@ a.n-card:hover{border-color:var(--gold);transform:translateY(-2px)}
 @media (max-width:480px){.hb-card{grid-template-columns:110px minmax(0,1fr);gap:16px;padding:16px}}
 /* 고정 메뉴 아래로 앵커 제목이 가려지지 않게 */
 section[id]{scroll-margin-top:124px}
+/* 배경 이미지 (힉스필드 생성) */
+.hero.has-bg{background:linear-gradient(90deg,rgba(20,46,37,.94) 0%,rgba(20,46,37,.82) 42%,rgba(20,46,37,.35) 75%,rgba(20,46,37,.15) 100%),url(img/hero-church.jpg) right center/cover no-repeat,#17342a}
+.hero.has-bg::after{background:radial-gradient(500px 300px at 10% 110%,rgba(255,255,255,.06),transparent 70%)}
+.hero.has-bg .wheat{display:none}
+@media (max-width:960px){.hero.has-bg{background:linear-gradient(180deg,rgba(20,46,37,.9),rgba(20,46,37,.78)),url(img/hero-church.jpg) 70% center/cover no-repeat,#17342a}}
+.page-hero.has-bg{background:linear-gradient(100deg,rgba(20,46,37,.93) 0%,rgba(20,46,37,.8) 45%,rgba(20,46,37,.45) 100%),var(--bg) center/cover no-repeat,#17342a}
+.page-hero.has-bg::after{opacity:.5}
+.photo{border-radius:var(--radius);overflow:hidden;background:#e9e5d9}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.pastor-photo.photo{display:block;padding:0}
+.gallery figure{margin:0;border-radius:10px;overflow:hidden;background:#e9e5d9;aspect-ratio:4/3;position:relative}
+.gallery figure img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:18px 12px 8px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.weep{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:22px}
+.weep div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.weep b{font-family:'Noto Serif KR',serif;font-size:30px;color:var(--gold);line-height:1}
+.weep span{display:block;font-weight:700;margin-top:6px}
+.weep small{color:var(--muted);font-size:13px}
+.dreams{counter-reset:d;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}
+.dreams div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.dreams h3{font-size:17px;color:var(--green);margin-bottom:6px}
+.dreams h3::before{counter-increment:d;content:counter(d);display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--gold);color:#fff;font-size:13px;margin-right:8px;vertical-align:2px}
+.dreams p{color:var(--muted);font-size:14px}
+.steps-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.steps-flow div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;position:relative}
+.steps-flow h3{font-size:18px;color:var(--green)}
+.steps-flow p{color:var(--muted);font-size:14px;margin-top:6px}
+@media (max-width:760px){.weep{grid-template-columns:repeat(2,minmax(0,1fr))}.dreams,.steps-flow{grid-template-columns:1fr}}
+.hero.has-bg .hero-card{background:rgba(20,46,37,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-color:rgba(255,255,255,.22)}
+.page-hero.has-bg{background:linear-gradient(100deg,rgba(20,46,37,.92) 0%,rgba(20,46,37,.7) 40%,rgba(20,46,37,.25) 100%),var(--bg) center/cover no-repeat,#17342a}
+.bg-worship{--bg:url(img/bg-worship.jpg)} .bg-ministry{--bg:url(img/bg-ministry.jpg)} .bg-word{--bg:url(img/bg-word.jpg)} .bg-sunrise{--bg:url(img/bg-sunrise.jpg)}
