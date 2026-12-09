@@ -28,6 +28,143 @@
       .replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" target="_blank" rel="noopener nofollow">$1</a>')
       .replace(/\n/g, '<br>');
   }
+  /* ---------------- 서식 있는 본문 ----------------
+   * 서식 편집기로 쓴 글은 본문 앞에 RICH 표시를 붙여 HTML 로 저장합니다. (표시 없는 예전 글은 일반 텍스트)
+   * 화면에 그릴 때는 허용한 태그·스타일만 남기고 모두 지웁니다. */
+  var RICH = '<!--rich-->';
+  var OK_TAGS = { B: 1, STRONG: 1, I: 1, EM: 1, U: 1, S: 1, STRIKE: 1, H3: 1, P: 1, DIV: 1, BR: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, A: 1, SPAN: 1, FONT: 1 };
+  var DROP_TAGS = /^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|TEMPLATE|SVG|MATH|NOSCRIPT|TITLE|META|LINK|FORM|INPUT|TEXTAREA|SELECT|BUTTON|IMG|VIDEO|AUDIO)$/;
+  var COLOR_RE = /^(#[0-9a-f]{3,8}|rgba?\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*(,\s*[\d.]+\s*)?\))$/i;
+  function isRich(b) { return String(b || '').indexOf(RICH) === 0; }
+  function cleanStyle(el) {
+    var st = el.style || {}, out = [];
+    if (st.color && COLOR_RE.test(st.color)) out.push('color:' + st.color);
+    if (st.backgroundColor && COLOR_RE.test(st.backgroundColor)) out.push('background-color:' + st.backgroundColor);
+    if (/^(left|center|right|justify)$/.test(st.textAlign || '')) out.push('text-align:' + st.textAlign);
+    if (/^(bold|[6-9]00)$/.test(st.fontWeight || '')) out.push('font-weight:700');
+    if (st.fontStyle === 'italic') out.push('font-style:italic');
+    var td = st.textDecorationLine || st.textDecoration || '';
+    var deco = ['underline', 'line-through'].filter(function (d) { return td.indexOf(d) >= 0; });
+    if (deco.length) out.push('text-decoration:' + deco.join(' '));
+    return out.join(';');
+  }
+  function cleanNode(node) {
+    Array.prototype.slice.call(node.childNodes).forEach(function (n) {
+      if (n.nodeType === 3) return;
+      if (n.nodeType !== 1) { n.parentNode.removeChild(n); return; }
+      var tag = n.tagName.toUpperCase();
+      if (DROP_TAGS.test(tag)) { n.parentNode.removeChild(n); return; }
+      cleanNode(n);
+      if (!OK_TAGS[tag]) { while (n.firstChild) n.parentNode.insertBefore(n.firstChild, n); n.parentNode.removeChild(n); return; }
+      var style = cleanStyle(n);
+      if (tag === 'FONT') {
+        var c = n.getAttribute('color');
+        if (c && COLOR_RE.test(c)) style = 'color:' + c + (style ? ';' + style : '');
+      }
+      var href = tag === 'A' ? String(n.getAttribute('href') || '').trim() : '';
+      var el = n;
+      if (tag === 'FONT') { el = n.ownerDocument.createElement('span'); while (n.firstChild) el.appendChild(n.firstChild); n.parentNode.replaceChild(el, n); }
+      Array.prototype.slice.call(el.attributes).forEach(function (a) { el.removeAttribute(a.name); });
+      if (style) el.setAttribute('style', style);
+      if (tag === 'A') {
+        if (/^https?:\/\//i.test(href)) { el.setAttribute('href', href); el.setAttribute('target', '_blank'); el.setAttribute('rel', 'noopener nofollow'); }
+        else { while (el.firstChild) el.parentNode.insertBefore(el.firstChild, el); el.parentNode.removeChild(el); }
+      }
+    });
+  }
+  function cleanHtml(html) {
+    var t = document.createElement('template');
+    t.innerHTML = String(html || '');
+    cleanNode(t.content);
+    return t.innerHTML;
+  }
+  function bodyHtml(b) { return isRich(b) ? cleanHtml(String(b).slice(RICH.length)) : rich(b); }
+
+  /* 서식 편집기 (굵게·색·정렬·목록 등) */
+  var RTE_COLORS = [['기본', '#1d2421'], ['빨강', '#c0392b'], ['주황', '#d35400'], ['초록', '#22473a'], ['파랑', '#1f5fa8'], ['보라', '#6c3fa0'], ['회색', '#777777']];
+  var RTE_MARKS = [['노랑', '#fff3a3'], ['연두', '#dcf3c8'], ['하늘', '#d6ecff'], ['분홍', '#ffdbe4'], ['지우기', 'transparent']];
+  function rteHtml(initial) {
+    function b(cmd, label, title, arg) {
+      return '<button type="button" class="rte-btn" data-cmd="' + cmd + '"' + (arg ? ' data-arg="' + arg + '"' : '') + ' title="' + title + '" aria-label="' + title + '">' + label + '</button>';
+    }
+    function sel(id, title, list) {
+      return '<select class="rte-sel" data-sel="' + id + '" title="' + title + '" aria-label="' + title + '"><option value="">' + title + '</option>' +
+        list.map(function (c) { return '<option value="' + c[1] + '">' + c[0] + '</option>'; }).join('') + '</select>';
+    }
+    return '<div class="full rte-wrap"><span class="rte-label">내용</span><div class="rte">' +
+      '<div class="rte-bar" role="toolbar" aria-label="글 꾸미기">' +
+        b('bold', '<b>가</b>', '굵게') + b('italic', '<i>가</i>', '기울임') + b('underline', '<u>가</u>', '밑줄') + b('strikeThrough', '<s>가</s>', '취소선') +
+        '<span class="rte-sep"></span>' +
+        b('formatBlock', '제목', '소제목', 'H3') + b('formatBlock', '본문', '본문 글씨', 'P') +
+        '<span class="rte-sep"></span>' +
+        sel('fore', '글자색', RTE_COLORS) + sel('mark', '형광펜', RTE_MARKS) +
+        '<span class="rte-sep"></span>' +
+        b('justifyLeft', '왼쪽', '왼쪽 정렬') + b('justifyCenter', '가운데', '가운데 정렬') +
+        '<span class="rte-sep"></span>' +
+        b('insertUnorderedList', '• 목록', '점 목록') + b('insertOrderedList', '1. 목록', '번호 목록') + b('formatBlock', '“ 인용', '인용', 'BLOCKQUOTE') +
+        '<span class="rte-sep"></span>' +
+        b('createLink', '링크', '링크 넣기') + b('removeFormat', '서식 지우기', '서식 지우기') +
+      '</div>' +
+      '<div class="rte-area post-body" id="rte" contenteditable="true" role="textbox" aria-multiline="true" aria-label="내용">' + initial + '</div>' +
+      '</div></div>';
+  }
+  function bindRte(root) {
+    var area = $('#rte', root); if (!area) return null;
+    var saved = null;
+    function save() {
+      var s = window.getSelection();
+      if (s.rangeCount && area.contains(s.getRangeAt(0).commonAncestorContainer)) saved = s.getRangeAt(0).cloneRange();
+    }
+    function restore() {
+      area.focus();
+      if (saved) { var s = window.getSelection(); s.removeAllRanges(); s.addRange(saved); }
+    }
+    function run(cmd, arg, css) {
+      restore();
+      try { document.execCommand('styleWithCSS', false, !!css); } catch (e) { /* 일부 브라우저 미지원 */ }
+      document.execCommand(cmd, false, arg == null ? null : arg);
+      save();
+    }
+    ['keyup', 'mouseup', 'input', 'focus'].forEach(function (ev) { area.addEventListener(ev, save); });
+    document.addEventListener('selectionchange', save);
+    root.querySelectorAll('.rte-btn').forEach(function (btn) {
+      btn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      btn.addEventListener('click', function () {
+        var cmd = btn.getAttribute('data-cmd'), arg = btn.getAttribute('data-arg');
+        if (cmd === 'formatBlock') arg = '<' + arg + '>';
+        if (cmd === 'createLink') {
+          var url = prompt('연결할 주소를 넣어 주세요 (https://로 시작)', 'https://');
+          if (!url || !/^https?:\/\/\S+$/i.test(url.trim())) return;
+          var s = saved;
+          if (!s || s.collapsed) { restore(); document.execCommand('insertText', false, url.trim()); return; }
+          arg = url.trim();
+        }
+        run(cmd, arg);
+      });
+    });
+    root.querySelectorAll('.rte-sel').forEach(function (s) {
+      s.addEventListener('change', function () {
+        if (!s.value) return;
+        if (s.getAttribute('data-sel') === 'fore') run('foreColor', s.value, true);
+        else run('hiliteColor', s.value, true);
+        s.value = '';
+      });
+    });
+    // 다른 곳에서 복사해 온 글은 서식 없이 붙여 넣기 (워드·웹페이지의 지저분한 서식 방지)
+    area.addEventListener('paste', function (e) {
+      var text = (e.clipboardData || window.clipboardData).getData('text/plain');
+      if (text == null) return;
+      e.preventDefault();
+      document.execCommand('insertText', false, text);
+    });
+    return {
+      value: function () {
+        if (!area.textContent.trim()) return '';
+        return RICH + cleanHtml(area.innerHTML);
+      }
+    };
+  }
+
   function ytId(url) {
     var m = String(url || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
     return m ? m[1] : null;
@@ -258,7 +395,7 @@
         '<h1 class="serif">' + (p.is_pinned ? '<span class="badge">공지</span> ' : '') + esc(p.title) + '</h1>' +
         '<div class="post-info"><span>' + esc(p.author_name) + '</span><span>' + fmt(p.created_at) + '</span><span>조회 ' + p.view_count + '</span></div>' +
         metaBox(b, p.meta) + video +
-        '<div class="post-body">' + rich(p.body) + '</div>' + gallery + players + files +
+        '<div class="post-body">' + bodyHtml(p.body) + '</div>' + gallery + players + files +
         '</article>' +
         '<div class="post-actions"><a class="btn btn-line btn-sm" href="#' + esc(b.slug) + '">목록</a>' +
         (canEdit ? '<span><a class="btn btn-line btn-sm" href="#' + esc(b.slug) + '/' + p.id + '/edit">수정</a> <button class="btn btn-danger btn-sm" id="del" type="button">삭제</button></span>' : '') +
@@ -343,7 +480,7 @@
         '<div id="form-msg"></div>' +
         '<form class="form wide card" id="pform"><div class="form-grid">' +
         field('제목', 'title', p && p.title, 'required maxlength="200"', true) + extra +
-        '<label class="full">내용<textarea name="body" maxlength="20000" rows="12">' + esc(p ? p.body : '') + '</textarea></label>' +
+        rteHtml(p ? bodyHtml(p.body) : '') +
         pin + fileField +
         '</div><div class="post-actions"><a class="btn btn-line btn-sm" href="#' + esc(b.slug) + (id ? '/' + id : '') + '">취소</a>' +
         '<button class="btn btn-green btn-sm" type="submit">' + (id ? '수정 완료' : '등록') + '</button></div></form>';
@@ -357,6 +494,7 @@
       });
 
       var form = $('#pform', view);
+      var editor = bindRte(view);
       form.addEventListener('submit', function (e) {
         e.preventDefault();
         var fd = new FormData(form), meta = {};
@@ -371,8 +509,9 @@
         if (nVid) meta.videos = nVid;
         var big = files.filter(function (f) { return f.size > D.MAX_UPLOAD && !/^image\//.test(f.type); });
         if (big.length) { $('#form-msg', view).innerHTML = msg('err', big[0].name + ' 파일이 50MB를 넘습니다. 긴 영상은 유튜브에 올리고 주소를 넣어 주세요.'); return; }
-        var data = { title: String(fd.get('title') || '').trim(), body: String(fd.get('body') || ''), meta: meta, is_pinned: !!fd.get('is_pinned') };
+        var data = { title: String(fd.get('title') || '').trim(), body: editor ? editor.value() : '', meta: meta, is_pinned: !!fd.get('is_pinned') };
         if (!data.title) { $('#form-msg', view).innerHTML = msg('err', '제목을 입력해 주세요.'); return; }
+        if (data.body.length > 20000) { $('#form-msg', view).innerHTML = msg('err', '내용이 너무 깁니다. 글을 나누어 올리거나 서식을 줄여 주세요.'); return; }
         if (meta.video_url && !/^https?:\/\//.test(meta.video_url)) { $('#form-msg', view).innerHTML = msg('err', '영상 주소는 http로 시작해야 합니다.'); return; }
         var btn = form.querySelector('button[type=submit]'); btn.disabled = true;
         var note = $('#up-note', view);

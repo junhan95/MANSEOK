@@ -457,3 +457,20 @@ section[id]{scroll-margin-top:124px}
 .mi{display:inline-block;font-size:11px;font-weight:700;color:var(--green);border:1px solid #cfe0d6;border-radius:5px;padding:0 5px;margin-left:4px;vertical-align:2px}
 .upload-note{font-size:14px;color:var(--green);background:#eaf1ed;border-radius:8px;padding:8px 12px}
 @media (max-width:640px){.post-photos{grid-template-columns:1fr 1fr}.post-photos img{height:150px}}
+/* 글쓰기 서식 편집기 */
+.rte-label{font-size:14px;font-weight:500}
+.rte{margin-top:6px;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}
+.rte:focus-within{border-color:var(--green-2)}
+.rte-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px;padding:8px;border-bottom:1px solid var(--line);background:#f6f5f0;position:sticky;top:0}
+.rte-btn{min-width:34px;height:32px;padding:0 9px;border:1px solid transparent;border-radius:7px;background:none;font:inherit;font-size:13px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.rte-btn:hover{background:#fff;border-color:var(--line)}
+.rte-btn b,.rte-btn i,.rte-btn u,.rte-btn s{font-size:15px}
+.form .rte-sel{height:32px;padding:0 6px;border:1px solid var(--line);border-radius:7px;background:#fff;font:inherit;font-size:13px;cursor:pointer;width:auto;margin:0}
+.rte-sep{width:1px;height:20px;background:var(--line);margin:0 4px}
+.rte-area{min-height:320px;padding:14px 16px;outline:none;font-size:16px}
+.rte-area:empty::before{content:"내용을 입력하세요";color:#9aa29e}
+.post-body h3{font-size:20px;color:var(--green);margin:18px 0 8px;line-height:1.5}
+.post-body p,.post-body div{margin:0}
+.post-body ul,.post-body ol{padding-left:1.6em;margin:8px 0}
+.post-body blockquote{border-left:3px solid var(--gold);background:#faf6ec;padding:8px 14px;margin:10px 0;color:#3d4642}
+@media (max-width:720px){.rte-btn{min-width:30px;padding:0 7px}.rte-area{min-height:240px}}
