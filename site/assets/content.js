@@ -21,7 +21,13 @@
       denomination: '대한예수교장로회(백석)',
       youtube: 'https://www.youtube.com/@만석중앙교회'
     },
-    banner: { on: false, text: '', link: '', start: '', end: '' },
+    banner: {
+      on: true,
+      text: '🎄 성탄의 밤 · 12월 20일(주일) 오후 3시 · 기관별 발표와 상품 추첨 등 다양한 행사가 준비되어 있습니다',
+      link: '',
+      start: '',
+      end: '2026-12-20T12:00'
+    },
     popup: {
       on: true,
       image: 'assets/img/popup-christmas.jpg',
@@ -322,12 +328,18 @@
   function start() {
     var cached = readCache();
     if (cached) apply(cached);
+    // 띠 배너: 저장된 적 없으면 기본 배너 (게시 기간 안에서만)
+    function banner(s) {
+      var b = s && s.banner && typeof s.banner === 'object' ? s.banner : DEFAULTS.banner;
+      try { RENDER.banner(b); } catch (e) { if (global.console) console.warn('배너 표시 오류:', e); }
+    }
+    banner(cached);
     // 팝업은 최신 내용을 받은 뒤 한 번만 띄움 (저장된 적 없으면 기본 팝업)
     function popup(s) {
       var p = s && s.popup && typeof s.popup === 'object' ? s.popup : DEFAULTS.popup;
       try { RENDER.popup(p); } catch (e) { if (global.console) console.warn('팝업 표시 오류:', e); }
     }
-    if (hasDb()) load().then(function (s) { apply(s); popup(s); }).catch(function () { popup(cached); });
+    if (hasDb()) load().then(function (s) { apply(s); banner(s); popup(s); }).catch(function () { popup(cached); });
     else popup(cached);
     sermons();
   }
