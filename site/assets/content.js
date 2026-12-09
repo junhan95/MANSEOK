@@ -137,6 +137,7 @@
     return 'on';
   }
   var POPUP_KEY = 'manseok-popup-hide';
+  var BANNER_KEY = 'manseok-banner-hide';
   function localDate() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
   function telHref(t) { return 'tel:' + String(t || '').replace(/[^\d+]/g, ''); }
   // 메인 제목: 줄바꿈은 그대로, *별표*로 감싼 부분은 금색 강조
@@ -163,10 +164,18 @@
     banner: function (b) {
       var old = document.getElementById('site-banner'); if (old) old.parentNode.removeChild(old);
       if (!b.on || !String(b.text || '').trim() || periodState(b) !== 'on') return;
+      // 방문자가 X 로 닫은 배너는 문구가 바뀔 때까지 다시 보이지 않음
+      var sig = String(b.text).trim();
+      try { if (localStorage.getItem(BANNER_KEY) === sig) return; } catch (e) { /* 무시 */ }
       var link = safeLink(b.link);
       var el = document.createElement('div');
       el.id = 'site-banner'; el.className = 'site-banner';
-      el.innerHTML = '<div class="wrap">' + (link ? '<a href="' + esc(link) + '">' + esc(b.text) + ' <span aria-hidden="true">→</span></a>' : '<span>' + esc(b.text) + '</span>') + '</div>';
+      el.innerHTML = '<div class="wrap">' + (link ? '<a href="' + esc(link) + '">' + esc(b.text) + ' <span aria-hidden="true">→</span></a>' : '<span>' + esc(b.text) + '</span>') + '</div>' +
+        '<button type="button" class="site-banner-x" aria-label="배너 닫기" title="닫기">×</button>';
+      el.querySelector('.site-banner-x').addEventListener('click', function () {
+        try { localStorage.setItem(BANNER_KEY, sig); } catch (e) { /* 무시 */ }
+        if (el.parentNode) el.parentNode.removeChild(el);
+      });
       var h = document.querySelector('header');
       if (h && h.parentNode) h.parentNode.insertBefore(el, h.nextSibling);
     },
