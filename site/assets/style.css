@@ -135,7 +135,7 @@ footer{background:#14241e;color:rgba(255,255,255,.7);padding:56px 0 40px;font-si
 .f-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
 footer .brand{color:#fff}
 footer address{font-style:normal;margin-top:16px;line-height:1.9}
-.f-links{display:flex;gap:18px}
+.f-links{display:flex;gap:10px 18px;flex-wrap:wrap}
 .f-links a:hover{color:#fff}
 .copy{margin-top:36px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.45)}
 
@@ -485,8 +485,6 @@ section[id]{scroll-margin-top:124px}
 .s-list a:hover b{color:var(--green);text-decoration:underline}
 .video.has-video{display:block;background:#000}
 .video.has-video iframe{width:100%;height:100%;border:0;display:block}
-.copy .f-admin{opacity:.7}
-.copy .f-admin:hover{opacity:1;color:#fff}
 
 /* ---------- 관리자 화면 ---------- */
 .adm-login{max-width:420px;margin:48px auto;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px}
