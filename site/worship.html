@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -47,7 +48,7 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -61,7 +62,7 @@
 </section>
 <nav class="subnav"><div class="wrap"><a href="#sunday">주일예배</a><a href="#weekday">주중예배</a><a href="#nextgen">다음세대</a><a href="#devotion">기관 헌신예배</a><a href="#online">온라인 예배</a></div></nav>
 
-<main>
+<main id="content">
 
 <section class="block"><div class="wrap">
   <h2 class="serif" id="sunday">주일 예배</h2>
@@ -86,7 +87,7 @@
   <div class="table-wrap" data-w="nextgen"><table class="sched">
     <tr><th>부서</th><th>대상</th><th>시간</th></tr>
     <tr><td>주일학교</td><td>어린이</td><td>주일 오전 10:30</td></tr>
-    <tr><td>학생부</td><td>중 · 고등학생</td><td>주일 오전 11:00</td></tr>
+    <tr><td>학생회</td><td>중 · 고등학생</td><td>주일 오전 11:00</td></tr>
     <tr><td>다니엘 청년부</td><td>대학생 · 청년</td><td>토요일 오후 4:30</td></tr>
   </table></div>
 </div></section>

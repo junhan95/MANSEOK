@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -47,7 +48,7 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -60,24 +61,19 @@
   </div>
 </section>
 
-<main>
+<main id="content">
 
 <section class="block"><div class="wrap">
   <div class="sermon-grid">
-    <div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div>
-    <div class="prose">
-      <p class="eyebrow" style="color:var(--gold);font-size:13px;letter-spacing:.18em">LATEST</p>
-      <h2 class="serif" style="margin-bottom:10px">최신 설교 제목</h2>
-      <p>본문 말씀 · 배현준 목사 · 2026.12.06</p>
-      <p>설교 요약이 들어갑니다. <span class="todo">유튜브 자동 연동 예정</span></p>
-      <a class="btn btn-green" href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener">유튜브에서 보기</a>
+    <div class="video" data-sermon="video"><a class="video-empty" href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener" data-href="church.youtube"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>유튜브 채널에서 설교 영상 보기</a></div>
+    <div>
+      <p class="eyebrow" style="color:var(--gold-text);font-size:13px;letter-spacing:.18em;margin-bottom:10px">LATEST</p>
+      <ul class="s-list" data-sermon="list" data-limit="8">
+        <li class="s-empty">설교말씀이 곧 올라옵니다.</li>
+      </ul>
+      <a class="s-more" href="board.html#sermon">설교말씀 게시판에서 전체 보기 →</a>
     </div>
   </div>
-</div></section>
-<section class="block" style="background:#fff"><div class="wrap">
-  <h2 class="serif">지난 설교</h2>
-  <p style="margin:-10px 0 20px"><a class="s-more" href="board.html#sermon">설교말씀 게시판에서 전체 보기 →</a></p>
-  <div class="video-grid"><div class="v-item"><div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.12.06</span></div><div class="v-item"><div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.29</span></div><div class="v-item"><div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.22</span></div><div class="v-item"><div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.15</span></div><div class="v-item"><div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.08</span></div><div class="v-item"><div class="video"><div style="text-align:center"><div class="play"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div></div></div><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.01</span></div></div>
 </div></section>
 </main>
 

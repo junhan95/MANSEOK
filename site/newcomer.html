@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -47,7 +48,7 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -61,7 +62,7 @@
 </section>
 <nav class="subnav"><div class="wrap"><a href="#steps">등록 절차</a><a href="#faq">자주 묻는 질문</a><a href="#contact">문의하기</a></div></nav>
 
-<main>
+<main id="content">
 
 <section class="block" id="steps"><div class="wrap">
   <h2 class="serif">새가족 등록 절차 <span class="todo">절차 확인</span></h2>
@@ -79,12 +80,12 @@
   <details><summary>아이와 함께 가도 되나요?</summary><p>네, 주일학교가 운영되고 있습니다. 예배 시간은 예배안내 페이지에서 확인하실 수 있습니다.</p></details>
   <details><summary>교회가 처음인데 괜찮을까요?</summary><p>물론입니다. 신앙이 처음이신 분도 편안하게 오실 수 있습니다.</p></details>
 </div></section>
-<section class="block" id="contact"><div class="wrap two-col">
+<section class="block" id="contact"><div class="wrap">
   <div class="prose"><h2 class="serif">문의하기</h2>
-    <p>궁금하신 점은 교회 사무실로 연락 주시거나, 오른쪽 양식을 남겨 주세요.</p>
+    <p>궁금하신 점은 교회 사무실로 편하게 연락 주세요.</p>
     <p><b style="color:var(--ink)">전화</b> <a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a></p>
-    <p style="font-size:13px"><span class="todo">양식 전송 방식 결정 필요</span> 시안에서는 양식이 실제로 전송되지 않습니다.</p></div>
-  <form class="form" onsubmit="event.preventDefault();alert('시안에서는 전송되지 않습니다.')">
+    <p style="font-size:13px" hidden><span class="todo">양식 전송 방식 결정 필요</span> 시안에서는 양식이 실제로 전송되지 않습니다.</p></div>
+  <form class="form" hidden onsubmit="event.preventDefault();alert('시안에서는 전송되지 않습니다.')">
     <label>이름<input type="text" placeholder="홍길동"></label>
     <label>연락처<input type="tel" placeholder="010-0000-0000"></label>
     <label>문의 내용<textarea placeholder="궁금하신 내용을 적어 주세요"></textarea></label>

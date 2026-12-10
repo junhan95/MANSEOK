@@ -148,6 +148,8 @@
   function sectionHtml(sec) {
     var row = saved[sec.key];
     var v = row ? row.value : clone(C.DEFAULTS[sec.key] || {});
+    // 기본 배너 · 팝업의 게시 기간이 이미 끝났으면 빈 양식으로 시작
+    if (!row && sec.period && C.periodState(v) === 'after') { v = { on: false }; }
     return '<section class="adm-sec" data-sec="' + sec.key + '"><h3>' + esc(sec.title) + '</h3>' +
       '<p class="hint">' + esc(sec.hint) + ' <a href="' + esc(sec.page) + '" target="_blank" rel="noopener">페이지 보기 ↗</a></p>' +
       (sec.lists || []).map(function (l) { return listHtml(l, v[l.k]); }).join('') +
@@ -205,12 +207,27 @@
     });
   }
 
+  /* 저장하지 않은 변경이 있으면 페이지를 떠나기 전에 한 번 물어봄 */
+  var dirty = {};
+  function markDirty(box, on) {
+    if (!box) return;
+    var k = box.getAttribute('data-sec');
+    if (on) dirty[k] = 1; else delete dirty[k];
+    box.classList.toggle('dirty', !!on);
+  }
+  window.addEventListener('beforeunload', function (e) {
+    if (Object.keys(dirty).length) { e.preventDefault(); e.returnValue = ''; }
+  });
+
   function bindContent(panel) {
+    panel.addEventListener('input', function (e) { markDirty(e.target.closest && e.target.closest('[data-sec]'), true); });
+    panel.addEventListener('change', function (e) { if (e.target.type !== 'file') markDirty(e.target.closest && e.target.closest('[data-sec]'), true); });
     panel.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-act]'); if (!btn) return;
       var box = btn.closest('[data-sec]'), act = btn.getAttribute('data-act');
       var sec = SECTIONS.filter(function (s) { return s.key === box.getAttribute('data-sec'); })[0];
       var row = btn.closest('.adm-row'), msgEl = $('[data-msg]', box);
+      if (/^(add|del|up|down|clear|dt-clear)$/.test(act)) markDirty(box, true);
       if (act === 'add') {
         var l = sec.lists.filter(function (x) { return x.k === btn.getAttribute('data-for'); })[0];
         var rows = $('[data-list="' + l.k + '"]', box);
@@ -238,6 +255,7 @@
         btn.disabled = true;
         D.saveSetting(sec.key, v).then(function () {
           saved[sec.key] = { key: sec.key, value: v, updated_at: new Date().toISOString() };
+          delete dirty[sec.key];
           box.outerHTML = sectionHtml(sec);
           note($('[data-sec="' + sec.key + '"] [data-msg]', panel), 'ok', '저장했습니다. 홈페이지에 반영되었습니다.');
           refreshCache();
@@ -246,6 +264,7 @@
         if (!confirm('"' + sec.title + '"을(를) 처음 홈페이지에 적혀 있던 기본 내용으로 되돌릴까요?')) return;
         D.saveSetting(sec.key, null).then(function () {
           delete saved[sec.key];
+          delete dirty[sec.key];
           box.outerHTML = sectionHtml(sec);
           note($('[data-sec="' + sec.key + '"] [data-msg]', panel), 'ok', '기본 내용으로 되돌렸습니다.');
           refreshCache();
@@ -270,6 +289,7 @@
       pick.disabled = true; pick.textContent = '올리는 중…';
       D.uploadSiteImage(inp.files[0], wrap.getAttribute('data-img')).then(function (url) {
         $('input[type=hidden]', wrap).value = url;
+        markDirty(box, true);
         $('img', wrap).src = url;
         note(msgEl, 'ok', '사진을 올렸습니다. 아래 저장을 눌러야 홈페이지에 반영됩니다.');
       }).catch(function (err) { note(msgEl, 'err', err.message); })

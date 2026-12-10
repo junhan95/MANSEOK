@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -47,7 +48,7 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -61,7 +62,7 @@
 </section>
 <nav class="subnav"><div class="wrap"><a href="#greeting">담임목사 인사말</a><a href="#vision">표어 · 비전</a><a href="#growth">양육 체계</a><a href="#history">연혁</a><a href="#people">섬기는 사람들</a></div></nav>
 
-<main>
+<main id="content">
 
 <section class="block" id="greeting"><div class="wrap about-grid">
   <div class="pastor-photo photo"><img src="assets/img/photo-pastor.jpg" alt="담임목사 배현준" width="900" height="1125" loading="lazy" data-p="photo"></div>
@@ -72,7 +73,7 @@
     <p>우리 교회는 말씀과 예배를 중심에 두고, 다음세대와 청년을 세우며, 지역과 열방을 섬기는 공동체입니다. 처음 오시는 분도 편안하게 머물 수 있는 교회, 함께 웃고 함께 기도하는 가족 같은 교회가 되기를 소망합니다.</p>
     <p>이곳에서 하나님의 풍성한 은혜를 누리시기를 축복합니다.</p></div>
     <p class="sign"><small>담임목사</small><span data-c="church.pastor">배현준</span></p>
-    <div class="card" style="margin-top:24px"><h3>약력 <span class="todo">확인</span></h3><p>학력 · 경력 · 섬김 이력이 들어갑니다.</p></div>
+    <div class="card" style="margin-top:24px" hidden><h3>약력 <span class="todo">확인</span></h3><p>학력 · 경력 · 섬김 이력이 들어갑니다.</p></div>
   </div>
 </div></section>
 
@@ -118,8 +119,6 @@
   <h2 class="serif">연혁 <span class="todo" data-todo="history">연혁 자료 필요</span></h2>
   <ul class="timeline" data-list="history">
     <li><b>1982. 9. 12</b><span>만석중앙교회 설립</span></li>
-    <li><b>○○○○년</b><span>현 예배당(양화로 222) 입당</span></li>
-    <li><b>○○○○년</b><span>배현준 목사 담임목사 취임</span></li>
     <li><b>2019년~</b><span>태국 ATC 단기선교 사역 지속</span></li>
     <li><b>2023년</b><span>태국 ATC 9차 단기선교</span></li>
   </ul>

@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -47,7 +48,7 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -59,16 +60,16 @@
     <p>교회의 소식과 주보, 함께한 순간들을 나눕니다</p>
   </div>
 </section>
-<nav class="subnav"><div class="wrap"><a href="#notice">공지사항</a><a href="#bulletin">주보</a><a href="#schedule">2027 섬김 일정</a><a href="#hwabo">교회 화보</a><a href="#gallery">갤러리</a></div></nav>
+<nav class="subnav"><div class="wrap"><a href="#notice">공지사항 · 주보</a><a href="#schedule">2027 섬김 일정</a><a href="#hwabo">교회 화보</a><a href="#gallery">갤러리</a></div></nav>
 
-<main>
+<main id="content">
 
 <section class="block" id="notice"><div class="wrap">
   <h2 class="serif">공지사항 · 주보 <span class="todo">예시 게시물</span></h2>
   <p style="margin:-10px 0 20px"><a class="s-more" href="board.html#notice">공지사항 게시판 →</a> &nbsp; <a class="s-more" href="board.html#bulletin">주보 게시판 →</a></p>
-  <ul class="board"><li><span class="t"><span class="badge">공지</span><b>성탄 축하 예배 안내</b></span><time>2026.12.08</time></li><li><span class="t"><span class="badge">주보</span><b>12월 둘째 주 주보</b></span><time>2026.12.07</time></li><li><span class="t"><span class="badge">행사</span><b>송구영신 예배 안내</b></span><time>2026.12.01</time></li><li><span class="t"><span class="badge">주보</span><b>12월 첫째 주 주보</b></span><time>2026.11.30</time></li><li><span class="t"><span class="badge">공지</span><b>2027년 교회학교 교사 모집</b></span><time>2026.11.24</time></li><li><span class="t"><span class="badge">행사</span><b>추수감사주일 안내</b></span><time>2026.11.10</time></li></ul>
+  <ul class="board" data-posts="notice,bulletin" data-limit="6"><li class="empty">아직 등록된 글이 없습니다. 새 소식은 공지사항 · 주보 게시판에 올라옵니다.</li></ul>
 </div></section>
-<section class="block" id="bulletin"><div class="wrap two-col">
+<section class="block" id="bulletin" hidden><div class="wrap two-col">
   <div class="prose"><h2 class="serif">이번 주 주보</h2><p>매주 주보를 PDF 또는 이미지로 올려 두면 성도들이 미리 확인할 수 있습니다. <span class="todo">주보 게시 여부</span></p>
     <a class="btn btn-line" href="#">주보 내려받기 (PDF)</a></div>
   <div class="pastor-photo" style="aspect-ratio:3/4;max-width:300px">주보 미리보기</div>

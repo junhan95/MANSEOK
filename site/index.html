@@ -30,6 +30,7 @@
 <script>/* 계절별 메인 사진: 3~5월 봄 · 6~8월 여름 · 9~11월 가을 · 12~2월 겨울 */(function(){var m=new Date().getMonth()+1;document.documentElement.setAttribute("data-season",m>=3&&m<=5?"spring":m>=6&&m<=8?"summer":m>=9&&m<=11?"autumn":"winter");})();</script>
 </head>
 <body data-home>
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -48,9 +49,10 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
+<span id="content" tabindex="-1"></span>
 
 <section class="hero has-bg" style="padding:0">
   <svg class="wheat" viewBox="0 0 200 300" fill="none" stroke="#fff" stroke-width="3" aria-hidden="true">
@@ -64,7 +66,7 @@
   </svg>
   <div class="wrap hero-inner">
     <div>
-      <p class="eyebrow" data-c="hero.eyebrow">MANSUK JUNGANG CHURCH · SINCE 1982</p>
+      <p class="eyebrow" data-c="hero.eyebrow">MANSEOK CENTRAL CHURCH · SINCE 1982</p>
       <h1 class="serif" data-c="hero.title"><em>섬김과 나눔</em>이<br>있는 교회</h1>
       <p class="lead" data-c="hero.lead">하나님의 말씀이 살아 숨 쉬는 교회. 1982년부터 석수동에서 함께 예배하고 찬양해 온 만석중앙교회에 오신 여러분을 진심으로 환영합니다.</p>
       <div class="hero-cta">
@@ -131,7 +133,7 @@
       <div class="w-card">
         <h3>다음세대 예배</h3>
         <div class="w-row"><span>주일학교</span><span>주일 오전 10:30</span></div>
-        <div class="w-row"><span>학생부(중고등부)</span><span>주일 오전 11:00</span></div>
+        <div class="w-row"><span>학생회(중·고등부)</span><span>주일 오전 11:00</span></div>
         <div class="w-row"><span>다니엘 청년부</span><span>토요일 오후 4:30</span></div>
       </div>
     </div>
@@ -183,20 +185,13 @@
     <div class="sec-head">
       <p class="eyebrow">SERMON</p>
       <h2 class="serif">주일 설교</h2>
-      <p>유튜브 채널과 연결해 최신 설교 영상이 자동으로 표시되도록 구성할 수 있습니다.</p>
+      <p>주일 강단에서 선포된 말씀을 다시 들어 보세요.</p>
     </div>
     <div class="sermon-grid">
-      <div class="video" data-sermon="video">
-        <div style="text-align:center">
-          <div class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></div>
-          최신 설교 영상 (유튜브 임베드 자리)
-        </div>
-      </div>
+      <div class="video" data-sermon="video"><a class="video-empty" href="https://www.youtube.com/@만석중앙교회" target="_blank" rel="noopener" data-href="church.youtube"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="#fff"><path d="M8 5v14l11-7z"/></svg></span>유튜브 채널에서 설교 영상 보기</a></div>
       <div>
         <ul class="s-list" data-sermon="list">
-          <li><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.12.06</span></li>
-          <li><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.29</span></li>
-          <li><b>설교 제목이 들어갑니다</b><span>본문 · 배현준 목사 · 2026.11.22</span></li>
+          <li class="s-empty">설교말씀이 곧 올라옵니다.</li>
         </ul>
         <a class="s-more" href="board.html#sermon">설교말씀 게시판 →</a>
       </div>
@@ -214,7 +209,7 @@
     <div class="news-grid" data-list="home_news">
       <a class="n-card" href="news.html#hwabo"><span class="tag">교회 화보</span><h3>행복한 사람들 2026년 12월호</h3><p>11월 권사회 헌신예배와 감사하는 날 소식을 화보로 만나보세요. (PDF 13쪽)</p><time>2026.12.08</time></a>
       <a class="n-card" href="news.html#schedule"><span class="tag">2027 일정</span><h3>2027년 기관 헌신예배 · 청소 담당</h3><p>매월 넷째 주일 기관 헌신예배 순서와 월별 청소 담당 기관을 확인하세요.</p><time>2026.12.08</time></a>
-      <div class="n-card"><span class="tag">주보</span><h3>12월 둘째 주 주보</h3><p>이번 주 주보를 PDF로 확인하실 수 있습니다.</p><time>2026.12.07 · 예시</time></div>
+      <div class="n-card"><span class="tag">행사</span><h3>성탄의 밤</h3><p>12월 20일(주일) 오후 3시. 기관별 발표와 상품 추첨 등 다양한 행사가 준비되어 있습니다.</p><time>2026.12.09</time></div>
     </div>
   </div>
 </section>
@@ -239,7 +234,6 @@
           <dt>전화</dt><dd><a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a></dd>
           <dt>지하철</dt><dd>1호선 관악역 1번 출구<br>도보 약 15분 (약 900m)</dd>
           <dt>자동차</dt><dd>관악역·광명역에서 약 5분</dd>
-          <dt>주차</dt><dd>교회 주차장 안내 <span class="todo">확인</span></dd>
         </dl>
         <div class="btns">
           <a class="btn btn-green" href="https://map.kakao.com/link/to/8967717" target="_blank" rel="noopener">길찾기</a>

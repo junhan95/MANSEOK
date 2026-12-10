@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body data-page="board">
+<a class="skip" href="#content">본문으로 건너뛰기</a>
 
 <header>
   <div class="wrap nav">
@@ -47,7 +48,7 @@
       <a href="ministry.html">사역</a>
       <a href="location.html">오시는 길</a>
     </nav>
-    <button class="menu-btn" aria-label="메뉴 열기"><span></span><span></span><span></span></button>
+    <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -61,7 +62,7 @@
 </section>
 <nav class="subnav" id="board-tabs" aria-label="게시판 목록"></nav>
 <div class="authbar" id="authbar"></div>
-<main>
+<main id="content">
 <section class="board-area"><div class="wrap" id="board-view"><div class="empty">불러오는 중…</div></div></section>
 </main>
 

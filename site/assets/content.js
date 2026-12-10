@@ -41,7 +41,7 @@
       end: '2026-12-20T12:00'
     },
     hero: {
-      eyebrow: 'MANSUK JUNGANG CHURCH · SINCE 1982',
+      eyebrow: 'MANSEOK CENTRAL CHURCH · SINCE 1982',
       title: '*섬김과 나눔*이\n있는 교회',
       lead: '하나님의 말씀이 살아 숨 쉬는 교회. 1982년부터 석수동에서 함께 예배하고 찬양해 온 만석중앙교회에 오신 여러분을 진심으로 환영합니다.',
       image: ''
@@ -61,7 +61,7 @@
       ],
       nextgen: [
         { name: '주일학교', target: '어린이', time: '주일 오전 10:30' },
-        { name: '학생부', target: '중 · 고등학생', time: '주일 오전 11:00' },
+        { name: '학생회', target: '중 · 고등학생', time: '주일 오전 11:00' },
         { name: '다니엘 청년부', target: '대학생 · 청년', time: '토요일 오후 4:30' }
       ]
     },
@@ -77,7 +77,7 @@
       items: [
         { tag: '교회 화보', title: '행복한 사람들 2026년 12월호', text: '11월 권사회 헌신예배와 감사하는 날 소식을 화보로 만나보세요. (PDF 13쪽)', date: '2026.12.08', link: 'news.html#hwabo' },
         { tag: '2027 일정', title: '2027년 기관 헌신예배 · 청소 담당', text: '매월 넷째 주일 기관 헌신예배 순서와 월별 청소 담당 기관을 확인하세요.', date: '2026.12.08', link: 'news.html#schedule' },
-        { tag: '주보', title: '12월 둘째 주 주보', text: '이번 주 주보를 PDF로 확인하실 수 있습니다.', date: '2026.12.07', link: 'board.html#bulletin' }
+        { tag: '행사', title: '성탄의 밤', text: '12월 20일(주일) 오후 3시. 기관별 발표와 상품 추첨 등 다양한 행사가 준비되어 있습니다.', date: '2026.12.09', link: '' }
       ]
     },
     people: {
@@ -92,8 +92,6 @@
     history: {
       items: [
         { when: '1982. 9. 12', what: '만석중앙교회 설립' },
-        { when: '○○○○년', what: '현 예배당(양화로 222) 입당' },
-        { when: '○○○○년', what: '배현준 목사 담임목사 취임' },
         { when: '2019년~', what: '태국 ATC 단기선교 사역 지속' },
         { when: '2023년', what: '태국 ATC 9차 단기선교' }
       ]
@@ -292,7 +290,7 @@
   function sermons() {
     var list = document.querySelector('[data-sermon="list"]');
     if (!list || !hasDb()) return;
-    var q = 'posts?select=id,title,meta,created_at,author_name,boards!inner(slug)&boards.slug=eq.sermon&deleted_at=is.null&order=created_at.desc&limit=3';
+    var q = 'posts?select=id,title,meta,created_at,author_name,boards!inner(slug)&boards.slug=eq.sermon&deleted_at=is.null&order=created_at.desc&limit=' + (Math.min(12, +list.getAttribute('data-limit') || 3)) + '';
     get(q).then(function (rows) {
       if (!rows || !rows.length) return;
       list.innerHTML = rows.map(function (p) {
@@ -308,6 +306,23 @@
         box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/' + vid + '" title="최신 설교 영상" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
       }
     }).catch(function () { /* 게시판을 못 읽으면 기본 안내를 그대로 둠 */ });
+  }
+
+  /* ---------------- 게시판 최신 글 목록 (예: 교회소식의 공지 · 주보) ---------------- */
+  function postLists() {
+    if (!hasDb()) return;
+    $$('[data-posts]').forEach(function (ul) {
+      var slugs = String(ul.getAttribute('data-posts') || '').split(',').map(function (s) { return s.trim(); }).filter(function (s) { return /^[a-z0-9_-]+$/.test(s); });
+      if (!slugs.length) return;
+      var n = Math.min(20, +ul.getAttribute('data-limit') || 6);
+      get('posts?select=id,title,created_at,boards!inner(slug,name)&boards.slug=in.(' + slugs.join(',') + ')&deleted_at=is.null&order=created_at.desc&limit=' + n).then(function (rows) {
+        if (!rows || !rows.length) return;
+        ul.innerHTML = rows.map(function (p) {
+          var b = p.boards || {};
+          return '<li><a class="t" href="board.html#' + esc(b.slug) + '/' + p.id + '"><span class="badge">' + esc(b.name) + '</span><b>' + esc(p.title) + '</b></a><time>' + ymd(p.created_at) + '</time></li>';
+        }).join('');
+      }).catch(function () { /* 못 읽으면 기본 안내 유지 */ });
+    });
   }
 
   /* ---------------- DB 읽기 ---------------- */
@@ -351,6 +366,7 @@
     if (hasDb()) load().then(function (s) { apply(s); banner(s); popup(s); }).catch(function () { popup(cached); });
     else popup(cached);
     sermons();
+    postLists();
   }
 
   global.MSContent = {
