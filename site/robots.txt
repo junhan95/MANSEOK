@@ -1,4 +1,21 @@
+# 만석중앙교회 홈페이지
+# 일반 검색과 AI 검색(ChatGPT, Claude, Perplexity, Gemini 등) 모두 허용합니다.
 User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /login.html
+
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: Yeti
 Allow: /
 Disallow: /admin.html
 Disallow: /login.html
