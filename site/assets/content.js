@@ -80,6 +80,69 @@
         { tag: '행사', title: '성탄의 밤', text: '12월 20일(주일) 오후 3시. 기관별 발표와 상품 추첨 등 다양한 행사가 준비되어 있습니다.', date: '2026.12.09', link: '' }
       ]
     },
+    vision: {
+      motto: '“하나님의 말씀이 살아 숨 쉬는 교회”',
+      motto_sub: '하나님의 말씀은 흥왕하여 더하더라 (행 12:24) · 섬김과 나눔이 있는 교회',
+      vision_title: 'VISION · WEEP “눈물 흘리다”',
+      vision_text: '이 세대를 향한 아버지 하나님의 마음을 품고 애통하며, 눈물의 씨앗을 뿌리며 나아가는 만석 공동체가 품은 비전입니다.',
+      dreams_title: '만석중앙교회에는 꿈이 있습니다',
+      dreams: [
+        { title: '예배에 집중하는 교회', text: '말씀과 찬양과 기도를 통해서 주님의 임재와 능력을 체험하고, 삶의 감격과 변화가 일어나는 예배를 지향합니다.' },
+        { title: '열방을 선교하는 교회', text: '주님의 지상명령에 순종하여 한 영혼을 사랑하는 주님의 마음으로 수많은 영혼을 구원하는 선교적 사명을 지향합니다.' },
+        { title: '상처입은 자를 치유하는 교회', text: '말씀과 성령의 역사로 아픔과 상처를 치유하고, 예수를 닮은 헌신적인 제자로 양육하는 교회교육을 지향합니다.' },
+        { title: '평신도가 교회사역의 중심에 서는 교회', text: '평신도들이 가진 역량을 충분히 발휘하여 마음껏 사역할 수 있는 기회를 제공합니다.' }
+      ]
+    },
+    growth: {
+      lead: '새가족에서 사역 리더까지, 단계별로 함께 자라갑니다.',
+      steps: [
+        { name: '새가족반', desc: '교회 새가족 양육 과정', detail: '타교회에서 온 성도 4주 · 새가족 6주' },
+        { name: '코람데오', desc: '교사 · 사역 · 직분자 양육 과정', detail: '봄학기 · 가을학기 (1년 2학기제) · 모든 성도' },
+        { name: 'FMC', desc: '교회 사역 리더 양육 과정 (평신도 사역)', detail: '2년 4학기제 · 코람데오 수료자' }
+      ],
+      extras: [
+        { name: '성경 대학', desc: '성경 전체에 대한 이해의 폭을 넓힙니다 · 1년 2학기제' },
+        { name: '제직 세미나', desc: '교회 제직을 세우기 위한 훈련 · 매년 초 5주' },
+        { name: '청년 GBS', desc: '청년들에게 꿈과 비전을 주는 말씀 훈련 · 4개월' }
+      ]
+    },
+    ministry: {
+      sunday_school: '어린이들이 하나님의 말씀 안에서 즐겁게 자라도록 예배, 공과, 절기 행사, 여름성경학교를 함께합니다.',
+      youth: '"전도하는 학생회" — 학생들이 신앙의 정체성을 세우고, 학교와 친구들에게 복음을 전하는 공동체입니다.',
+      young_adult: '예배와 소그룹, 섬김을 통해 청년의 때에 주님을 깊이 만나고, 교회와 세상 속에서 빛으로 살아갑니다.',
+      praise: '쉘라 찬양팀은 주일 1부 경배와 찬양과 금요 심야 기도회를, 임마누엘 성가대는 주일 2부 예배 찬양을 섬깁니다. 예배의 자리에서 온 성도가 함께 하나님을 높이도록 찬양으로 섬깁니다. 함께 섬길 보컬·악기 지체를 기다립니다.',
+      groups_lead: '각 기관은 매월 넷째 주일 오후 3시 헌신예배와 월별 교회 청소로 함께 섬깁니다.',
+      mission_title: '태국 ATC 단기선교',
+      mission_text: '만석중앙교회는 매년 태국 현지를 찾아 복음을 전하고 선교사님의 사역을 돕고 있습니다. 2023년 9차 단기선교까지 이어온, 교회가 함께 품어온 선교지입니다.',
+      mission_stat: '9차+',
+      mission_stat_label: '단기선교 사역',
+      mission_join: '단기선교 참여와 기도 후원은 교회 사무실로 문의해 주세요.'
+    },
+    transport: {
+      items: [
+        { title: '지하철', text: '1호선 *관악역 1번 출구*에서 도보 약 15분 (약 900m)' },
+        { title: '버스', text: '*1-2번* 버스 *석수도서관* 정류장 하차\n광명역 KTX에서는 *마을버스 1-1번* 타고 석수도서관 하차' },
+        { title: '자동차 · 주차', text: '관악역 · 광명역에서 차로 약 5분. 주차는 교회 사무실로 문의해 주세요.' }
+      ]
+    },
+    newcomer: {
+      steps: [
+        { title: '예배 참석', text: '편하신 예배에 참석해 주세요. 안내위원이 자리를 안내해 드립니다.' },
+        { title: '새가족 카드 작성', text: '예배 후 안내데스크에서 새가족 카드를 작성합니다.' },
+        { title: '새가족 교육', text: '교회와 신앙의 기초를 함께 나누는 시간을 갖습니다.' },
+        { title: '등록 · 소그룹 연결', text: '정식 등록 후 소그룹과 부서에 연결해 드립니다.' }
+      ],
+      faq: [
+        { q: '예배 시간은 언제인가요?', a: '주일 1부 예배 오전 9시, 2부 예배 오전 11시, 오후 찬양 예배 오후 3시입니다. 수요 저녁 예배는 오후 7시 30분, 금요 심야 기도회는 오후 9시, 새벽 기도회는 월–금 오전 5시에 드립니다. 자세한 내용은 예배안내 페이지를 참고해 주세요.' },
+        { q: '교회는 어디에 있나요?', a: '경기도 안양시 만안구 양화로 222(석수동)에 있습니다. 지하철 1호선 관악역 1번 출구에서 걸어서 약 15분이며, 버스는 1-2번을 타고 석수도서관 정류장에서 내리시면 됩니다.' },
+        { q: '어느 교단 교회인가요?', a: '만석중앙교회는 대한예수교장로회(백석) 소속 교회로, 1982년 9월 12일에 설립되었습니다.' },
+        { q: '처음 가면 어디로 가야 하나요?', a: '예배 시작 10분 전쯤 오시면 입구의 안내위원이 본당 자리로 안내해 드립니다.' },
+        { q: '주차할 수 있나요?', a: '주차 안내는 오시는 길 페이지를 참고해 주세요.' },
+        { q: '아이와 함께 가도 되나요?', a: '네, 주일학교가 운영되고 있습니다. 예배 시간은 예배안내 페이지에서 확인하실 수 있습니다.' },
+        { q: '교회가 처음인데 괜찮을까요?', a: '물론입니다. 신앙이 처음이신 분도 편안하게 오실 수 있습니다.' }
+      ],
+      contact_text: '궁금하신 점은 교회 사무실로 편하게 연락 주세요.'
+    },
     people: {
       items: [
         { name: '배현준 목사', role: '담임목사 · Senior Pastor', photo: 'assets/img/photo-pastor.jpg' },
@@ -146,6 +209,10 @@
     return String(t || '').split(/\n\s*\n/).map(function (p) { return p.trim(); }).filter(Boolean)
       .map(function (p) { return '<p>' + esc(p).replace(/\n/g, '<br>') + '</p>'; }).join('');
   }
+  // 짧은 안내 글: 줄바꿈은 그대로, *별표*로 감싼 부분은 굵게
+  function rich(t) { return esc(t).replace(/\*([^*\n]+)\*/g, '<b>$1</b>').replace(/\n/g, '<br>'); }
+  // 한 항목의 글자 칸들을 한꺼번에 채움 (data-c="항목.칸")
+  function texts(key, o, keys) { keys.forEach(function (k) { if (o[k] != null) text('[data-c="' + key + '.' + k + '"]', o[k]); }); }
   function fill(sel, html) { $$(sel).forEach(function (el) { el.innerHTML = html; }); }
   function text(sel, t) { $$(sel).forEach(function (el) { el.textContent = t; }); }
 
@@ -262,6 +329,46 @@
           '<b>' + esc(it.name) + '</b><span>' + esc(it.role) + '</span></div>';
       }).join(''));
       if (p.note != null) text('[data-c="people.note"]', p.note);
+    },
+    vision: function (v) {
+      texts('vision', v, ['motto', 'motto_sub', 'vision_title', 'vision_text', 'dreams_title']);
+      fill('[data-list="vision.dreams"]', (v.dreams || []).map(function (it) {
+        return '<div><h3>' + esc(it.title) + '</h3><p>' + rich(it.text) + '</p></div>';
+      }).join(''));
+    },
+    growth: function (g) {
+      texts('growth', g, ['lead']);
+      fill('[data-list="growth.steps"]', (g.steps || []).map(function (it) {
+        return '<div><h3>' + esc(it.name) + '</h3>' + (it.desc ? '<p>' + esc(it.desc) + '</p>' : '') + (it.detail ? '<p>' + esc(it.detail) + '</p>' : '') + '</div>';
+      }).join(''));
+      fill('[data-list="growth.extras"]', (g.extras || []).map(function (it) {
+        return '<div><p><b style="color:var(--green)">' + esc(it.name) + '</b><br>' + esc(it.desc) + '</p></div>';
+      }).join(''));
+    },
+    ministry: function (m) {
+      texts('ministry', m, ['sunday_school', 'youth', 'young_adult', 'praise', 'groups_lead', 'mission_title', 'mission_text', 'mission_stat', 'mission_stat_label', 'mission_join']);
+    },
+    transport: function (t) {
+      fill('[data-list="transport"]', (t.items || []).map(function (it) {
+        return '<div class="card"><h3>' + esc(it.title) + '</h3><p>' + rich(it.text) + '</p></div>';
+      }).join(''));
+    },
+    newcomer: function (n) {
+      texts('newcomer', n, ['contact_text']);
+      fill('[data-list="newcomer.steps"]', (n.steps || []).map(function (it) {
+        return '<div class="card"><h3>' + esc(it.title) + '</h3><p>' + rich(it.text) + '</p></div>';
+      }).join(''));
+      var faq = (n.faq || []).filter(function (it) { return it.q && it.a; });
+      fill('[data-list="newcomer.faq"]', faq.map(function (it) {
+        return '<details><summary>' + esc(it.q) + '</summary><p>' + rich(it.a) + '</p></details>';
+      }).join(''));
+      // 검색용 질문·답변 정보도 같은 내용으로 맞춤
+      if (document.querySelector('[data-list="newcomer.faq"]')) $$('script[type="application/ld+json"]').forEach(function (s) {
+        if (s.textContent.indexOf('"FAQPage"') < 0) return;
+        s.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(function (it) {
+          return { '@type': 'Question', name: it.q, acceptedAnswer: { '@type': 'Answer', text: String(it.a).replace(/\*/g, '') } };
+        }) });
+      });
     },
     history: function (h) {
       fill('[data-list="history"]', (h.items || []).map(function (it) {

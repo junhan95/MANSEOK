@@ -15,13 +15,14 @@
   var SB_SRI = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
   var BUCKET = 'board-files';
 
-  var ROLES = { admin: '관리자', staff: '교역자', member: '성도', pending: '가입 정보 입력 전', blocked: '이용 제한' };
+  // associate = 가입은 마쳤지만 교역자 승인 전 (열람만 가능) · member = 교역자가 승인한 정회원 (글쓰기 가능)
+  var ROLES = { admin: '관리자', staff: '교역자', member: '정회원', associate: '승인 대기', pending: '가입 정보 입력 전', blocked: '이용 제한' };
   var TITLES = ['담임목사', '목사', '강도사', '전도사', '장로', '권사', '안수집사', '집사', '성도', '청년', '학생', '교사'];
   var PROVIDERS = { google: '구글', kakao: '카카오', 'custom:naver': '네이버', email: '아이디' };
   var MAX_UPLOAD = 50 * 1024 * 1024;   // 파일당 50MB (Supabase 무료 요금제 최대)
   var LEVELS = {
-    read:  { public: '전체 공개', member: '성도 전용', group: '기관 회원 전용' },
-    write: { staff: '교역자', group: '기관 회원', member: '승인된 성도' }
+    read:  { public: '전체 공개', member: '회원 전용', group: '기관 회원 전용' },
+    write: { staff: '교역자', group: '기관 회원(정회원)', member: '정회원' }
   };
   var CATEGORIES = [
     { key: 'worship',   name: '예배 · 찬양' },
@@ -36,13 +37,16 @@
     isAdmin:  function (u) { return !!u && u.role === 'admin'; },
     isStaff:  function (u) { return !!u && (u.role === 'admin' || u.role === 'staff'); },
     isMember: function (u) { return !!u && (u.role === 'admin' || u.role === 'staff' || u.role === 'member'); },
+    // 열람 가능: 정회원 + 승인 대기 회원
+    isReader: function (u) { return P.isMember(u) || (!!u && u.role === 'associate'); },
+    needsApproval: function (u) { return !!u && u.role === 'associate'; },
     inGroup:  function (u, gid) { return !!u && !!gid && (u.groups || []).some(function (g) { return g.group_id === gid && g.status !== 'requested'; }); },
     isLeader: function (u, gid) { return !!u && !!gid && (u.groups || []).some(function (g) { return g.group_id === gid && g.role === 'leader' && g.status !== 'requested'; }); },
     needsSignup: function (u) { return !!u && !u.onboarded && u.role !== 'blocked'; },
     canRead: function (u, b) {
       if (b.read_level === 'public') return true;
-      if (b.read_level === 'member') return P.isMember(u);
-      return P.isStaff(u) || (P.isMember(u) && P.inGroup(u, b.group_id));
+      if (b.read_level === 'member') return P.isReader(u);
+      return P.isStaff(u) || (P.isReader(u) && P.inGroup(u, b.group_id));
     },
     canWrite: function (u, b) {
       if (b.write_level === 'staff') return P.isStaff(u);
@@ -107,11 +111,12 @@
   function sget(k) { try { return global.localStorage.getItem(k); } catch (e) { return Object.prototype.hasOwnProperty.call(mem, k) ? mem[k] : null; } }
   function sset(k, v) { try { global.localStorage.setItem(k, v); } catch (e) { mem[k] = v; } }
 
-  var DKEY = 'manseok-demo-db-v3', UKEY = 'manseok-demo-user';
+  var DKEY = 'manseok-demo-db-v4', UKEY = 'manseok-demo-user';
   var DEMO_USERS = {
     guest:   { label: '비회원 (로그인 안 함)' },
     pending: { id: 'u-pending', name: '정새가족', title: '',     role: 'pending', label: '정새가족 · 소셜 로그인 직후 (가입 정보 입력 전)' },
-    member:  { id: 'u-member',  name: '김성도',   title: '집사', role: 'member',  label: '김성도 집사 · 일반 성도' },
+    newbie:  { id: 'u-newbie',  name: '최가입',   title: '성도', role: 'associate', label: '최가입 성도 · 가입 완료, 교역자 승인 대기 (열람만)' },
+    member:  { id: 'u-member',  name: '김성도',   title: '집사', role: 'member',  label: '김성도 집사 · 정회원' },
     young:   { id: 'u-young',   name: '이청년',   title: '청년', role: 'member',  label: '이청년 · 다니엘 청년부 회원' },
     choir:   { id: 'u-choir',   name: '박찬양',   title: '권사', role: 'member',  label: '박찬양 권사 · 성가대 리더' },
     staff:   { id: 'u-staff',   name: '교역자',   title: '전도사', role: 'staff', label: '교역자 · 글쓰기·관리' },
@@ -212,7 +217,7 @@
       db.profiles.forEach(function (p) {
         if (p.id !== u.id) return;
         p.name = String(name).trim(); p.title = String(title).trim(); p.onboarded = true;
-        if (p.role === 'pending') p.role = 'member';
+        if (p.role === 'pending') p.role = 'associate';
       });
       db.group_members = db.group_members.filter(function (m) { return !(m.user_id === u.id && m.role === 'member' && groups.indexOf(m.group_id) < 0); });
       groups.forEach(function (gid) {
@@ -319,6 +324,16 @@
       var db = dload(), u = demoUser(db);
       if (!P.isAdmin(u)) return fail('회원 등급은 관리자만 변경할 수 있습니다.');
       db.profiles.forEach(function (p) { if (p.id === uid) p.role = role; }); dsave(db); return Promise.resolve();
+    },
+    approveSignup: function (uid, ok) {
+      var db = dload(), u = demoUser(db);
+      if (!P.isStaff(u)) return fail('교역자·관리자만 승인할 수 있습니다.');
+      db.profiles.forEach(function (p) {
+        if (p.id !== uid) return;
+        if (ok && p.role === 'associate') p.role = 'member';
+        else if (!ok && p.role === 'member') p.role = 'associate';
+      });
+      dsave(db); return Promise.resolve();
     },
     listMembers: function (gid) {
       var db = dload(), u = demoUser(db);
@@ -499,6 +514,7 @@
 
     listProfiles: async function () { return chk(await sb.from('profiles').select('id,name,title,email,provider,role,onboarded,created_at').order('created_at', { ascending: false })); },
     setRole: async function (uid, role) { chk(await sb.from('profiles').update({ role: role }).eq('id', uid)); },
+    approveSignup: async function (uid, ok) { chk(await sb.rpc('approve_member', { p_user: uid, p_approve: ok !== false })); },
     listMembers: async function (gid) {
       var rows = chk(await sb.from('group_members').select('user_id,role,status,profiles(name,title,email)').eq('group_id', gid));
       return rows.map(function (r) { var p = r.profiles || {}; return { user_id: r.user_id, role: r.role, status: r.status, name: p.name, title: p.title, email: p.email }; });

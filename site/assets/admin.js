@@ -84,7 +84,43 @@
     { key: 'history', title: '교회 연혁', hint: '교회소개 페이지의 연혁입니다. 위에서부터 차례로 보입니다.', page: 'about.html#history',
       lists: [{ k: 'items', label: '연혁', cols: [{ k: 'when', ph: '때 (예: 1982. 9. 12)' }, { k: 'what', ph: '내용' }] }] },
     { key: 'home_news', title: '메인 화면 교회 소식 카드', hint: '첫 화면 "교회 소식"의 카드 3개 정도. 주소는 board.html#notice 처럼 홈페이지 안 주소나 https:// 주소를 넣습니다.', page: 'index.html#news',
-      lists: [{ k: 'items', label: '소식', cols: [{ k: 'tag', ph: '꼬리표' }, { k: 'title', ph: '제목' }, { k: 'text', ph: '짧은 설명' }, { k: 'date', ph: '날짜' }, { k: 'link', ph: '주소 (선택)' }] }] }
+      lists: [{ k: 'items', label: '소식', cols: [{ k: 'tag', ph: '꼬리표' }, { k: 'title', ph: '제목' }, { k: 'text', ph: '짧은 설명' }, { k: 'date', ph: '날짜' }, { k: 'link', ph: '주소 (선택)' }] }] },
+    { key: 'vision', title: '교회 표어 · 비전', hint: '교회소개 페이지의 표어와 비전, "꿈" 카드입니다. (W·E·E·P 네 글자 그림은 고정입니다.)', page: 'about.html#vision',
+      fields: [
+        { k: 'motto', label: '교회 표어', max: 80 },
+        { k: 'motto_sub', label: '표어 아래 한 줄', max: 160 },
+        { k: 'vision_title', label: '비전 제목', max: 80 },
+        { k: 'vision_text', label: '비전 설명', type: 'area', max: 400 },
+        { k: 'dreams_title', label: '꿈 카드 제목', max: 80 }
+      ],
+      lists: [{ k: 'dreams', label: '꿈 카드', cols: [{ k: 'title', ph: '제목' }, { k: 'text', ph: '설명', type: 'area' }] }] },
+    { key: 'growth', title: '양육 체계', hint: '교회소개 페이지의 양육 과정입니다. 위 목록은 단계 순서대로, 아래 목록은 그 밖의 훈련입니다.', page: 'about.html#growth',
+      fields: [{ k: 'lead', label: '소개 한 줄', max: 160 }],
+      lists: [
+        { k: 'steps', label: '양육 단계', cols: [{ k: 'name', ph: '과정 이름' }, { k: 'desc', ph: '설명' }, { k: 'detail', ph: '기간 · 대상' }] },
+        { k: 'extras', label: '그 밖의 훈련', cols: [{ k: 'name', ph: '이름' }, { k: 'desc', ph: '설명' }] }
+      ] },
+    { key: 'ministry', title: '사역 소개', hint: '사역 페이지의 부서별 소개 글과 선교 안내입니다. 부서의 대상 · 예배 시간은 "예배 시간" 항목과 따로이니 함께 확인해 주세요.', page: 'ministry.html',
+      fields: [
+        { k: 'sunday_school', label: '주일학교 소개', type: 'area', max: 500 },
+        { k: 'youth', label: '학생회 소개', type: 'area', max: 500 },
+        { k: 'young_adult', label: '청년부 소개', type: 'area', max: 500 },
+        { k: 'praise', label: '찬양팀 · 성가대 소개', type: 'area', max: 600 },
+        { k: 'groups_lead', label: '교회 기관 안내 한 줄', max: 200 },
+        { k: 'mission_title', label: '선교 제목', max: 60 },
+        { k: 'mission_text', label: '선교 소개', type: 'area', max: 600 },
+        { k: 'mission_stat', label: '선교 숫자 (큰 글씨)', ph: '예) 9차+', max: 12 },
+        { k: 'mission_stat_label', label: '선교 숫자 설명', ph: '예) 단기선교 사역', max: 30 },
+        { k: 'mission_join', label: '함께하기 안내', type: 'area', max: 300 }
+      ] },
+    { key: 'transport', title: '오시는 길 교통편', hint: '오시는 길 페이지 아래쪽의 교통편 카드입니다. *별표*로 감싼 글자는 굵게 보이고, 줄을 바꾸면 그대로 줄이 바뀝니다. 주소 · 전화는 "교회 정보 · 연락처" 항목에서 고칩니다.', page: 'location.html',
+      lists: [{ k: 'items', label: '교통편', cols: [{ k: 'title', ph: '제목 (예: 지하철)' }, { k: 'text', ph: '안내', type: 'area' }] }] },
+    { key: 'newcomer', title: '새가족 안내', hint: '새가족 안내 페이지의 등록 절차와 자주 묻는 질문입니다. 질문과 답변은 검색 엔진에도 그대로 전달됩니다.', page: 'newcomer.html',
+      lists: [
+        { k: 'steps', label: '등록 절차', cols: [{ k: 'title', ph: '단계 이름' }, { k: 'text', ph: '설명', type: 'area' }] },
+        { k: 'faq', label: '자주 묻는 질문', cols: [{ k: 'q', ph: '질문' }, { k: 'a', ph: '답변', type: 'area' }] }
+      ],
+      fields: [{ k: 'contact_text', label: '문의 안내 한 줄', max: 200 }] }
   ];
 
   /* ---------------- 입력칸 만들기 ---------------- */
@@ -133,6 +169,7 @@
     return '<div class="adm-row">' + cols.map(function (c) {
       if (c.type === 'check') return '<label class="chk"><input type="checkbox" data-n="' + c.k + '"' + (r[c.k] ? ' checked' : '') + '> ' + esc(c.label) + '</label>';
       if (c.type === 'img') return imgBox(c.k, r[c.k], c.folder, true);
+      if (c.type === 'area') return '<textarea data-n="' + c.k + '" maxlength="800" rows="2" placeholder="' + esc(c.ph || '') + '" aria-label="' + esc(c.ph || c.k) + '">' + esc(r[c.k] || '') + '</textarea>';
       return '<input type="text" data-n="' + c.k + '" maxlength="200" placeholder="' + esc(c.ph || '') + '" aria-label="' + esc(c.ph || c.k) + '" value="' + esc(r[c.k] || '') + '">';
     }).join('') +
       '<button class="ib" type="button" data-act="up" title="위로" aria-label="위로">↑</button>' +

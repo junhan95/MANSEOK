@@ -592,3 +592,10 @@ on conflict (slug) do nothing;
 -- ---------------------------------------------------------------------
 -- select id, name, title, email, provider, created_at from public.profiles order by created_at desc;
 -- update public.profiles set role = 'admin' where name = '관리자성명';
+
+
+-- ---------------------------------------------------------------------
+-- 9. 가입 승인 절차
+--    이 파일을 실행한 뒤 db/member_approval.sql 을 이어서 실행하세요.
+--    (가입 직후에는 열람만 가능한 승인 대기, 교역자 승인 후 정회원)
+-- ---------------------------------------------------------------------

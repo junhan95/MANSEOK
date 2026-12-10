@@ -574,3 +574,16 @@ html[data-season=winter] .hero.has-bg{--hero-img:url(img/hero-winter.jpg)}
 .board li.empty{display:block;padding:36px 20px}
 .adm-sec.dirty .adm-save::before{content:"저장하지 않은 변경이 있습니다";color:#9a5b00;font-size:13px;font-weight:700;margin-right:auto}
 .adm-sec.dirty .adm-save > .muted{display:none}
+
+/* 가입 승인 안내 */
+.join-note{margin:14px 0;padding:12px 14px;border-radius:10px;background:#fbf6e9;border:1px solid #ead9ac;color:#5c4a1c;font-size:.92rem;line-height:1.6}
+.join-note b:first-child{display:inline-block;margin-right:6px;padding:1px 8px;border-radius:999px;background:#8a6420;color:#fff;font-size:.78rem}
+.wait-flag{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:#fbf6e9;border:1px solid #ead9ac;color:#6b5420;font-size:.8rem}
+.appr-box{margin:0 0 18px;padding:16px 18px;border-radius:12px;background:#fbf6e9;border:1px solid #ead9ac}
+.appr-box.none{background:#f6f7f5;border-color:#e3e7e2}
+.appr-box h3{font-size:1rem;margin:0 0 6px}
+.appr-list{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+.appr-list li{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 12px;border-radius:10px;background:#fff;border:1px solid #ead9ac}
+
+/* 관리자 목록 안의 긴 글 칸 */
+.adm-row textarea{flex:2 1 260px;min-width:0;min-height:58px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff;resize:vertical}

@@ -198,7 +198,8 @@
       right = '<label class="demo-pick">사용자 전환 <select id="demo-user">' + opts + '</select></label> ' + admin;
     } else if (u) {
       left = '<b>' + esc(who(u)) + '</b>님' + (u.role === 'admin' || u.role === 'staff' ? ' · ' + esc(D.ROLES[u.role]) : '');
-      if (P.needsSignup(u)) left += ' <a class="todo" href="login.html">회원가입을 마쳐 주세요</a>';
+      if (P.needsSignup(u)) left += ' <a class="todo keep" href="login.html">회원가입을 마쳐 주세요</a>';
+      else if (P.needsApproval(u)) left += ' <span class="wait-flag">승인 대기 · 교역자 승인 후 글쓰기 · 댓글 가능</span>';
       right = admin + ' <a class="linkbtn" href="login.html">내 정보</a> <button class="linkbtn" id="logout" type="button">로그아웃</button>';
     } else {
       left = '<span class="muted">로그인하면 글쓰기와 댓글을 이용할 수 있습니다</span>';
@@ -329,6 +330,7 @@
       var writeBtn = P.canWrite(u, b) ? '<a class="btn btn-green btn-sm" href="#' + esc(b.slug) + '/write">글쓰기</a>'
         : !u ? '<a class="btn btn-line btn-sm" href="login.html">로그인 후 글쓰기</a>'
         : P.needsSignup(u) ? '<a class="btn btn-line btn-sm" href="login.html">회원가입 마치고 글쓰기</a>'
+        : P.needsApproval(u) ? '<span class="lock">교역자 승인 후 글쓰기 가능</span>'
         : '<span class="lock">글쓰기: ' + esc(lv.write) + '</span>';
       var rows = res.rows.map(function (p) {
         var sub = subline(b, p);
@@ -426,7 +428,7 @@
     D.listComments(p.id).then(function (list) {
       var form = P.canComment(u, b)
         ? '<form class="comment-form" id="cform"><textarea name="body" maxlength="2000" required placeholder="댓글을 남겨 주세요" aria-label="댓글"></textarea><button class="btn btn-green btn-sm" type="submit">등록</button></form>'
-        : '<p class="lock">' + (!u ? '<a class="linkbtn" href="login.html">로그인</a>하면 댓글을 남길 수 있습니다.' : '<a class="linkbtn" href="login.html">회원가입</a>을 마치면 댓글을 남길 수 있습니다.') + '</p>';
+        : '<p class="lock">' + (!u ? '<a class="linkbtn" href="login.html">로그인</a>하면 댓글을 남길 수 있습니다.' : P.needsApproval(u) ? '교역자 승인 후 댓글을 남길 수 있습니다.' : '<a class="linkbtn" href="login.html">회원가입</a>을 마치면 댓글을 남길 수 있습니다.') + '</p>';
       box.innerHTML = '<h3>댓글 ' + list.length + '</h3>' + list.map(function (c) {
         var mine = u && (c.author_id === u.id || P.canModerate(u, b));
         return '<div class="comment"><div class="who">' + esc(c.author_name) + '<time>' + fmt(c.created_at) + '</time>' +
@@ -454,7 +456,7 @@
 
   function renderForm(view, b, id) {
     var u = S.user;
-    if (!id && !P.canWrite(u, b)) { view.innerHTML = '<div class="notice-box"><b>이 게시판에 글을 쓸 권한이 없습니다.</b><p>글쓰기: ' + esc(levelText(b).write) + '</p></div>'; return; }
+    if (!id && !P.canWrite(u, b)) { view.innerHTML = '<div class="notice-box"><b>' + (P.needsApproval(u) ? '교역자 승인 후 글을 쓸 수 있습니다.' : '이 게시판에 글을 쓸 권한이 없습니다.') + '</b><p>' + (P.needsApproval(u) ? '가입은 완료되었습니다. 교역자가 확인하면 정회원으로 승인되어 글쓰기와 댓글을 이용할 수 있습니다.' : '글쓰기: ' + esc(levelText(b).write)) + '</p></div>'; return; }
     view.innerHTML = loading();
     (id ? D.getPost(id) : Promise.resolve(null)).then(function (p) {
       if (id && (!p || !P.canEditPost(u, b, p))) { view.innerHTML = '<div class="notice-box"><b>수정 권한이 없습니다.</b></div>'; return; }
@@ -580,6 +582,7 @@
       '<label>성명 <small class="muted">(실명 · 글을 쓰면 "성명 직함"으로 표시됩니다)</small><input name="name" required minlength="2" maxlength="30" autocomplete="name" value="' + esc(u.name) + '"></label>' +
       (first ? '<label class="check"><input type="checkbox" name="agree" required> <span><a href="privacy.html" target="_blank" class="linkbtn">개인정보 수집·이용</a>(성명·직함·소속·로그인 계정 정보)에 동의합니다. (필수)</span></label>' +
                '<label class="check"><input type="checkbox" name="age14" required> <span>만 14세 이상입니다. (필수)</span></label>' : '') +
+      (first ? '<p class="join-note"><b>안내</b> 가입하면 게시판 <b>열람</b>은 바로 할 수 있습니다. <b>글쓰기와 댓글</b>은 교역자가 확인해 정회원으로 승인한 뒤에 이용할 수 있습니다.</p>' : '') +
       '<p class="muted small">제직회 · 학생회 · 교사처럼 전용 게시판이 있는 기관은 교역자가 확인한 뒤 열립니다.</p>' +
       '<button class="btn btn-green" type="submit">' + (first ? '회원가입 완료' : '내 정보 저장') + '</button></form>';
   }
@@ -597,6 +600,7 @@
       D.completeSignup(f.name.value.trim(), title, groups).then(function () {
         if (first) {
           var back = null; try { back = sessionStorage.getItem('manseok-back'); sessionStorage.removeItem('manseok-back'); } catch (x) { /* 무시 */ }
+          alert('회원가입이 완료되었습니다.\n\n게시판 열람은 바로 할 수 있고, 글쓰기와 댓글은 교역자 승인 후 이용할 수 있습니다.');
           location.href = back || 'community.html';
           return;
         }
@@ -653,7 +657,8 @@
     var via = D.PROVIDERS[u.provider] ? D.PROVIDERS[u.provider] + ' 계정으로 로그인됨' : '로그인됨';
     root.innerHTML = '<div class="auth-card wide"><h2 class="serif">' + (first ? '회원가입' : '내 정보') + '</h2>' +
       '<p class="muted" style="margin:6px 0 18px">' + esc(via) + (u.email ? ' · ' + esc(u.email) : '') +
-      (first ? '<br>아래 정보를 입력하면 가입이 완료되고 바로 글을 쓸 수 있습니다.' : '') + '</p>' +
+      (first ? '<br>아래 정보를 입력하면 가입이 완료됩니다. 글쓰기는 교역자 승인 후 가능합니다.' : '') + '</p>' +
+      (P.needsApproval(u) ? '<div class="join-note"><b>승인 대기 중</b> 가입이 완료되어 게시판을 열람할 수 있습니다. 교역자가 확인하면 정회원으로 승인되어 글쓰기와 댓글을 이용할 수 있습니다.</div>' : '') +
       '<div id="auth-msg"></div>' + signupForm(u, first) +
       (D.mode === 'demo' ? demoPicker() : '') +
       (first ? '' : '<p style="margin-top:18px"><a class="btn btn-line btn-sm" href="community.html">커뮤니티로 가기</a></p>') + '</div>';
@@ -705,20 +710,36 @@
     D.listProfiles().then(function (list) {
       PROFILES = list;
       var pending = list.filter(function (p) { return p.role === 'pending'; }).length;
-      el.innerHTML = '<p class="muted" style="margin-bottom:12px">전체 ' + list.length + '명 · 가입 정보 미입력 ' + pending + '명' + (isAdmin ? '' : ' · 등급 변경은 관리자만 할 수 있습니다') + '</p>' +
+      var waiting = list.filter(function (p) { return p.role === 'associate'; });
+      var waitBox = '<div class="appr-box' + (waiting.length ? '' : ' none') + '"><h3>가입 승인 대기 ' + waiting.length + '명</h3>' +
+        (waiting.length ? '<p class="muted small">교회 성도인지 확인한 뒤 승인해 주세요. 승인하면 정회원이 되어 글쓰기와 댓글을 이용할 수 있습니다.</p><ul class="appr-list">' + waiting.map(function (p) {
+          return '<li><span><b>' + esc(p.name || '(미입력)') + '</b> ' + esc(p.title) + ' <small class="muted">' + esc(D.PROVIDERS[p.provider] || p.provider || '') + (p.email ? ' · ' + esc(p.email) : '') + ' · ' + fmt(p.created_at) + ' 가입</small></span>' +
+            '<button class="btn btn-green btn-sm" type="button" data-approve="' + esc(p.id) + '">정회원 승인</button></li>';
+        }).join('') + '</ul>' : '<p class="muted small">승인을 기다리는 가입자가 없습니다.</p>') + '</div>';
+      el.innerHTML = waitBox + '<p class="muted" style="margin-bottom:12px">전체 ' + list.length + '명 · 승인 대기 ' + waiting.length + '명 · 가입 정보 미입력 ' + pending + '명' + (isAdmin ? '' : ' · 등급 변경은 관리자만 할 수 있습니다') + '</p>' +
         '<div class="table-wrap"><table class="sched"><tr><th>성명</th><th>직함</th><th>로그인</th><th>등급</th><th>가입일</th></tr>' +
         list.map(function (p) {
           var sel = isAdmin ? '<select data-role="' + esc(p.id) + '">' + Object.keys(D.ROLES).map(function (r) {
             return '<option value="' + r + '"' + (p.role === r ? ' selected' : '') + '>' + D.ROLES[r] + '</option>';
           }).join('') + '</select>'
-            : esc(D.ROLES[p.role]);
+            : esc(D.ROLES[p.role] || p.role) + (p.role === 'member' ? ' <button class="linkbtn" type="button" data-unapprove="' + esc(p.id) + '">승인 취소</button>' : '');
           return '<tr><td>' + esc(p.name || '(미입력)') + '</td><td>' + esc(p.title) + '</td><td>' + esc(D.PROVIDERS[p.provider] || p.provider || '') +
             (p.email ? '<br><small class="muted">' + esc(p.email) + '</small>' : '') + '</td><td>' + sel + '</td><td>' + fmt(p.created_at) + '</td></tr>';
         }).join('') + '</table></div>';
+      el.querySelectorAll('[data-approve]').forEach(function (x) {
+        x.addEventListener('click', function () { x.disabled = true; approveSignup(x.getAttribute('data-approve'), true); });
+      });
+      el.querySelectorAll('[data-unapprove]').forEach(function (x) {
+        x.addEventListener('click', function () { if (confirm('이 회원의 정회원 승인을 취소할까요? 글쓰기와 댓글을 이용할 수 없게 됩니다.')) approveSignup(x.getAttribute('data-unapprove'), false); });
+      });
       el.querySelectorAll('[data-role]').forEach(function (s) {
         s.addEventListener('change', function () { setRole(s.getAttribute('data-role'), s.value); });
       });
     }).catch(function (e) { el.innerHTML = errBox(e); });
+  }
+  function approveSignup(uid, ok) {
+    D.approveSignup(uid, ok).then(function () { $('#a-msg').innerHTML = msg('ok', ok ? '정회원으로 승인했습니다.' : '승인을 취소했습니다.'); loadUsers(); })
+      .catch(function (e) { $('#a-msg').innerHTML = errBox(e); loadUsers(); });
   }
   function setRole(uid, role) {
     D.setRole(uid, role).then(function () { $('#a-msg').innerHTML = msg('ok', '등급을 변경했습니다.'); loadUsers(); if (S.user && uid === S.user.id) boot(); })
