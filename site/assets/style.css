@@ -587,3 +587,34 @@ html[data-season=winter] .hero.has-bg{--hero-img:url(img/hero-winter.jpg)}
 
 /* 관리자 목록 안의 긴 글 칸 */
 .adm-row textarea{flex:2 1 260px;min-width:0;min-height:58px;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:15px;background:#fff;resize:vertical}
+
+/* 메인 화면 다듬기 */
+.more-links{display:flex;gap:6px 22px;flex-wrap:wrap}
+/* 설교 글이 아직 없을 때: 큰 빈 영상 상자 대신 한 줄 안내 */
+.sermon-grid:has(.s-empty){grid-template-columns:1fr;gap:14px}
+.sermon-grid:has(.s-empty) .video{aspect-ratio:auto;padding:26px 28px;place-items:center start}
+.sermon-grid:has(.s-empty) .video-empty{flex-direction:row;gap:16px;font-size:16px;text-align:left}
+.sermon-grid:has(.s-empty) .video-empty .play{flex:none}
+.sermon-grid:has(.s-empty) .s-list{display:none}
+.sermon-grid:has(.s-empty) .s-more{margin-top:0}
+.sermon:has(.s-empty) .sec-head{margin-bottom:24px}
+@media (max-width:720px){
+  section{padding:52px 0}
+  .sec-head{margin-bottom:26px}
+  .hero-inner{padding:44px 16px 52px;gap:28px}
+  .hero p.lead{margin-top:16px;font-size:16px}
+  .hero-cta{margin-top:24px;gap:10px}
+  .hero-cta .btn{padding-left:18px;padding-right:18px}
+  .hero-card{padding:18px 20px}
+  .hero-card li{padding:8px 0}
+  /* 인사말: 사진을 작게 */
+  .about-grid{gap:24px}
+  .pastor-photo{max-width:190px}
+  /* 사역 카드: 두 줄씩 */
+  .min-grid{grid-template-columns:1fr 1fr;gap:12px}
+  .m-card{padding:16px}
+  .m-card h3{font-size:16px;margin-bottom:6px}
+  .m-card p{font-size:13px;line-height:1.55}
+  .m-card .m-icon{margin-bottom:12px}
+  .site-banner .wrap{padding:8px 44px}
+}
