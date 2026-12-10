@@ -2,6 +2,8 @@
 <html lang="ko">
 <head>
 <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https:; media-src 'self' blob: https://*.supabase.co; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://maps.google.com https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<script src="assets/head.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>새가족 안내 · 처음 오시는 분 | 만석중앙교회</title>
 <meta name="description" content="만석중앙교회에 처음 오시는 분을 위한 안내입니다. 새가족 등록 절차, 예배 시간과 위치, 주차, 자녀 동반 등 자주 묻는 질문과 문의 전화를 안내합니다.">
@@ -90,7 +92,7 @@
     <p>궁금하신 점은 교회 사무실로 편하게 연락 주세요.</p>
     <p><b style="color:var(--ink)">전화</b> <a href="tel:070-4334-0039" data-tel data-tel-text>070-4334-0039</a></p>
     <p style="font-size:13px" hidden><span class="todo">양식 전송 방식 결정 필요</span> 시안에서는 양식이 실제로 전송되지 않습니다.</p></div>
-  <form class="form" hidden onsubmit="event.preventDefault();alert('시안에서는 전송되지 않습니다.')">
+  <form class="form" hidden>
     <label>이름<input type="text" placeholder="홍길동"></label>
     <label>연락처<input type="tel" placeholder="010-0000-0000"></label>
     <label>문의 내용<textarea placeholder="궁금하신 내용을 적어 주세요"></textarea></label>

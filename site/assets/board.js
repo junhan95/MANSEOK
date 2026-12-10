@@ -165,6 +165,8 @@
     };
   }
 
+  // 링크로 쓸 주소: http(s) 로 시작할 때만 허용 (javascript: 같은 주소 차단)
+  function httpUrl(u) { u = String(u || '').trim(); return /^https?:\/\//i.test(u) ? u : ''; }
   function ytId(url) {
     var m = String(url || '').match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|live\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
     return m ? m[1] : null;
@@ -383,7 +385,7 @@
       if (!seenOnce(id)) { D.incrementView(id); p.view_count += 1; }
       var yt = ytId(p.meta && p.meta.video_url);
       var video = yt ? '<div class="embed"><iframe src="https://www.youtube-nocookie.com/embed/' + yt + '" title="영상" allowfullscreen loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture"></iframe></div>'
-        : (p.meta && p.meta.video_url ? '<p class="files"><a href="' + esc(p.meta.video_url) + '" target="_blank" rel="noopener nofollow">영상 링크 열기 →</a></p>' : '');
+        : (httpUrl(p.meta && p.meta.video_url) ? '<p class="files"><a href="' + esc(httpUrl(p.meta.video_url)) + '" target="_blank" rel="noopener nofollow">영상 링크 열기 →</a></p>' : '');
       var all = p.files || [];
       var imgs = all.filter(function (f) { return /^image\//.test(f.mime) && f.url; });
       var vids = all.filter(function (f) { return /^video\//.test(f.mime) && f.url; });

@@ -11,6 +11,8 @@
   var CFG = global.MANSEOK_CONFIG || {};
   var CONFIGURED = !!(CFG.supabaseUrl && CFG.supabaseAnonKey);
   var SB_CDN = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js';
+  // 위 파일의 지문(sha384). 파일이 한 글자라도 바뀌면 브라우저가 실행을 거부함. 버전을 올릴 때 함께 바꿔야 함
+  var SB_SRI = 'sha384-0w2KAL2YHP6wKOkUDzkCDGgVvfmHnj02DHeQ6XcHOgTfFsGyonKOpShMH1x6nk9o';
   var BUCKET = 'board-files';
 
   var ROLES = { admin: '관리자', staff: '교역자', member: '성도', pending: '가입 정보 입력 전', blocked: '이용 제한' };
@@ -354,9 +356,10 @@
    * ==================================================================== */
   var sb = null;
   function chk(r) { if (r.error) throw new Error(r.error.message); return r.data; }
-  function loadScript(src) {
+  function loadScript(src, sri) {
     return new Promise(function (res, rej) {
       var s = document.createElement('script');
+      if (sri) { s.integrity = sri; s.crossOrigin = 'anonymous'; }
       s.src = src; s.onload = res;
       s.onerror = function () { rej(new Error('Supabase 라이브러리를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요.')); };
       document.head.appendChild(s);
@@ -386,7 +389,7 @@
     mode: 'supabase',
     ready: function () {
       if (sb) return Promise.resolve();
-      return (global.supabase ? Promise.resolve() : loadScript(SB_CDN)).then(function () {
+      return (global.supabase ? Promise.resolve() : loadScript(SB_CDN, SB_SRI)).then(function () {
         sb = global.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
       });
     },
