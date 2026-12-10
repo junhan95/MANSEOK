@@ -41,7 +41,7 @@
       end: '2026-12-20T12:00'
     },
     hero: {
-      eyebrow: 'MANSEOK CENTRAL CHURCH · SINCE 1982',
+      eyebrow: 'MANSUK JUNGANG CHURCH · SINCE 1982',
       title: '*섬김과 나눔*이\n있는 교회',
       lead: '하나님의 말씀이 살아 숨 쉬는 교회. 1982년부터 석수동에서 함께 예배하고 찬양해 온 만석중앙교회에 오신 여러분을 진심으로 환영합니다.',
       image: ''
